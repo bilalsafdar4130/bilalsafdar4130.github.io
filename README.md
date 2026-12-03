@@ -5,16 +5,17 @@ The Enigvra Studio website, served by GitHub Pages from `main`:
 
 | Path | What |
 |---|---|
-| `index.html` | Studio home: SparkLogic (on Google Play), the games, and a privacy section with a short summary per game linking to its full policy |
+| `index.html` | Studio portfolio: SparkLogic (on Google Play), online play (Stickbot Brawl, B_RC: Vertex Racer), every game in development with filters, apps, how we build, and a privacy section (per-game table, EU/UK/Swiss and US rights, this website). **Generated** by `tools/build_index.py`: edit the data there, then run `python3 tools/build_index.py index.html` |
+| `tools/build_index.py` | The game list (name, pitch, privacy profile, policy page) and the page template |
 | `sparklogic/` | The SparkLogic landing page (formerly the site's home page) |
-| `assets/` | Studio logo and favicon (from `bilalsafdar4130/privacy-policies`), game icons in `assets/games/` |
+| `assets/` | Studio logo and favicon (from `bilalsafdar4130/privacy-policies`), game icons in `assets/games/` (160 px WebP, resized from each game's `art/icons/icon_512.png`) |
 | `app-ads.txt` | AdMob's authorised-seller file. **Must stay at the site root**, unchanged, or ads stop serving |
 
 The full privacy policies live in
 [`bilalsafdar4130/privacy-policies`](https://github.com/bilalsafdar4130/privacy-policies)
 (<https://bilalsafdar4130.github.io/privacy-policies/>); the summaries here must
-agree with them. When a game goes live on Google Play, replace its
-"Coming soon to Google Play" line in `index.html` with a link to
-`https://play.google.com/store/apps/details?id=<package>`.
+agree with them. When a game goes live on Google Play, move it from `GAMES` to
+the "On Google Play now" section in `tools/build_index.py` with a link to
+`https://play.google.com/store/apps/details?id=<package>`, and update the stats.
 
 © 2026 Bilal Safdar, trading as Enigvra Studio. All rights reserved; see `LICENSE`.

@@ -4,37 +4,51 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Enigvra Studio</title>
-  <meta name="description" content="Enigvra Studio makes calm, fair, offline games for Android: Gate &amp; Go, Studio Tycoon, Cozy Rooms, Tiny Canvas, Last Outpost, Stickbot Brawl, Cut &amp; Drop, Unjam Lot, Place It Right and SparkLogic. Privacy policies for every game.">
+  <meta name="description" content="Enigvra Studio is an independent Android game studio. SparkLogic is on Google Play; 38 more games are in development, most with no ads and no data collection, plus online play in Stickbot Brawl and B_RC: Vertex Racer. Privacy policies written for GDPR, UK GDPR, CCPA/CPRA and COPPA.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Enigvra Studio">
+  <meta property="og:description" content="Calm, fair games for Android. One game on Google Play, 38 in development.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bilalsafdar4130.github.io/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-192.png" sizes="192x192">
   <style>
     :root {
-      --bg: #f7f7fa; --fg: #17171c; --dim: #5a5a66; --rule: #e1e1e8;
+      --bg: #f7f7fa; --fg: #17171c; --dim: #55555f; --rule: #e1e1e8;
       --card: #ffffff; --accent: #0a6b78; --accent-ink: #ffffff;
-      --chip: #eef3f4; --warn: #9a5b00; --shadow: 0 1px 2px rgba(20, 20, 40, .06), 0 8px 24px rgba(20, 20, 40, .06);
+      --chip: #eef3f4; --ok: #1d6b3a; --ok-bg: #e6f4ea; --net: #3b4fb8; --net-bg: #eceffd;
+      --warn: #8a5200; --warn-bg: #fdf3e3;
+      --shadow: 0 1px 2px rgba(20, 20, 40, .06), 0 8px 24px rgba(20, 20, 40, .06);
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg: #0a0a0d; --fg: #ececf1; --dim: #9a9aa6; --rule: #25252d;
+        --bg: #0a0a0d; --fg: #ececf1; --dim: #a0a0ac; --rule: #25252d;
         --card: #14141a; --accent: #40f2ff; --accent-ink: #001417;
-        --chip: #1b2326; --warn: #ffc46b; --shadow: none;
+        --chip: #1b2326; --ok: #7fe0a0; --ok-bg: #142a1c; --net: #a9b6ff; --net-bg: #1a1f3a;
+        --warn: #ffc46b; --warn-bg: #2d2210; --shadow: none;
       }
     }
     :root[data-theme="dark"] {
-      --bg: #0a0a0d; --fg: #ececf1; --dim: #9a9aa6; --rule: #25252d;
+      --bg: #0a0a0d; --fg: #ececf1; --dim: #a0a0ac; --rule: #25252d;
       --card: #14141a; --accent: #40f2ff; --accent-ink: #001417;
-      --chip: #1b2326; --warn: #ffc46b; --shadow: none;
+      --chip: #1b2326; --ok: #7fe0a0; --ok-bg: #142a1c; --net: #a9b6ff; --net-bg: #1a1f3a;
+      --warn: #ffc46b; --warn-bg: #2d2210; --shadow: none;
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--fg);
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; background: var(--bg); color: var(--fg); overflow-x: hidden;
       font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
     a { color: var(--accent); }
-    .wrap { max-width: 68rem; margin: 0 auto; padding: 0 16px; }
-    header.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+    .skip { position: absolute; left: -999px; }
+    .skip:focus { left: 16px; top: 8px; background: var(--card); padding: 8px 12px; z-index: 9; }
+    .wrap { max-width: 70rem; margin: 0 auto; padding: 0 16px; }
+    header.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
       padding: 18px 0; border-bottom: 1px solid var(--rule); }
     header.top img { height: 44px; width: auto; display: block; }
-    nav a { margin-left: 1.1rem; text-decoration: none; font-weight: 600; font-size: .95rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; }
+    nav a { text-decoration: none; font-weight: 600; font-size: .95rem; }
     header.top img.logo-dark { display: none; }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) header.top img.logo-dark { display: block; }
@@ -42,305 +56,709 @@
     }
     :root[data-theme="dark"] header.top img.logo-dark { display: block; }
     :root[data-theme="dark"] header.top img.logo-light { display: none; }
-    .hero { padding: 56px 0 28px; }
+    .hero { padding: 56px 0 24px; }
     .hero h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); line-height: 1.15; margin: 0 0 .6rem; letter-spacing: -.01em; }
-    .hero p { color: var(--dim); font-size: 1.1rem; max-width: 40rem; margin: 0; }
-    h2 { font-size: 1.45rem; margin: 48px 0 6px; }
-    .sub { color: var(--dim); margin: 0 0 20px; }
-    .featured { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center;
+    .hero p { color: var(--dim); font-size: 1.1rem; max-width: 44rem; margin: 0; }
+    .stats { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+    .stats li { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 14px 16px; }
+    .stats b { display: block; font-size: 1.8rem; line-height: 1.1; color: var(--accent); }
+    .stats span { color: var(--dim); font-size: .9rem; }
+    h2 { font-size: 1.5rem; margin: 56px 0 6px; }
+    h3 { line-height: 1.25; }
+    .sub { color: var(--dim); margin: 0 0 20px; max-width: 48rem; }
+    .featured { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center;
       background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); }
+    .featured .icon { width: 88px; height: 88px; border-radius: 20px; }
     .featured h3 { margin: 0 0 4px; font-size: 1.35rem; letter-spacing: .06em; }
     .featured p { margin: 0; color: var(--dim); }
     .cta { display: inline-block; padding: 12px 20px; border-radius: 999px; background: var(--accent);
       color: var(--accent-ink); text-decoration: none; font-weight: 700; white-space: nowrap; }
+    .online { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+    .panel { background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 20px; box-shadow: var(--shadow); }
+    .panel h3 { margin: 0 0 6px; display: flex; align-items: center; gap: 12px; }
+    .panel h3 img { width: 48px; height: 48px; border-radius: 12px; }
+    .panel ul { margin: 8px 0 0; padding-left: 1.2rem; }
+    .panel li { margin: 4px 0; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+    .filters button { font: inherit; font-size: .9rem; font-weight: 600; border: 1px solid var(--rule); background: var(--card);
+      color: var(--fg); border-radius: 999px; padding: 6px 14px; cursor: pointer; min-height: 40px; }
+    .filters button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .count { color: var(--dim); font-size: .9rem; margin: -8px 0 16px; }
     .games { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
     .game { display: flex; gap: 16px; background: var(--card); border: 1px solid var(--rule);
       border-radius: 18px; padding: 18px; box-shadow: var(--shadow); }
-    .game .icon { width: 72px; height: 72px; border-radius: 18px; flex: none; }
+    .game[hidden] { display: none; }
+    .icon { width: 72px; height: 72px; border-radius: 18px; flex: none; }
     .game h3 { margin: 0; font-size: 1.15rem; }
     .game p { margin: 0; }
-    .genre { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); }
+    .genre { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--dim);
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .status { text-transform: none; letter-spacing: 0; font-size: .72rem; font-weight: 700; border-radius: 999px;
+      padding: 1px 8px; background: var(--chip); color: var(--dim); }
+    .status.live { background: var(--ok-bg); color: var(--ok); }
     .tag { font-weight: 600; margin-top: 2px !important; }
     .line { color: var(--dim); font-size: .93rem; margin-top: 6px !important; }
     .chips { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
     .chips li { background: var(--chip); border-radius: 999px; padding: 2px 10px; font-size: .78rem; }
+    .chips li.ok { background: var(--ok-bg); color: var(--ok); font-weight: 600; }
+    .chips li.net { background: var(--net-bg); color: var(--net); font-weight: 600; }
+    .chips li.warn { background: var(--warn-bg); color: var(--warn); font-weight: 600; }
     .links { margin-top: 10px !important; font-size: .9rem; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
     .soon { color: var(--dim); }
-    .policies { display: grid; gap: 10px; }
-    .policy { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 0 18px; }
-    .policy summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between;
-      align-items: center; gap: 12px; padding: 14px 0; font-weight: 700; }
-    .policy summary::-webkit-details-marker { display: none; }
-    .policy summary::after { content: "+"; color: var(--accent); font-size: 1.3rem; line-height: 1; }
-    .policy[open] summary::after { content: "\2212"; }
-    .policy summary span:first-child { flex: 1; }
-    .pill { font-size: .75rem; font-weight: 600; background: var(--chip); border-radius: 999px; padding: 2px 10px; color: var(--accent); }
-    .pill.warn { color: var(--warn); }
-    .policy dl { margin: 0 0 6px; display: grid; grid-template-columns: 11rem 1fr; gap: 6px 16px; font-size: .94rem; }
-    .policy dt { color: var(--dim); }
-    .policy dd { margin: 0; }
-    .policy p { margin: 10px 0 16px; }
+    .apps, .tech { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+    .apps .panel p, .tech .panel p { margin: 0; color: var(--dim); font-size: .95rem; }
+    .tech .panel h3, .apps .panel h3 { font-size: 1.05rem; }
     .note { background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--accent);
       border-radius: 12px; padding: 14px 18px; margin: 0 0 16px; font-size: .95rem; }
+    .tablewrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 14px; background: var(--card); }
+    table { border-collapse: collapse; width: 100%; font-size: .9rem; min-width: 44rem; }
+    caption { text-align: left; padding: 12px 14px 0; color: var(--dim); font-size: .85rem; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+    thead th { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); }
+    tbody th { font-weight: 600; white-space: nowrap; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    tbody tr:target { background: var(--chip); }
+    .law { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); margin-top: 16px; }
+    .law h3 { font-size: 1.1rem; }
+    .law p { margin: 8px 0 0; font-size: .95rem; }
     footer { margin-top: 56px; padding: 22px 0 40px; border-top: 1px solid var(--rule); color: var(--dim); font-size: .88rem; }
     footer p { margin: 6px 0; }
-    @media (max-width: 560px) {
-      nav a { margin-left: .7rem; font-size: .9rem; }
+    @media (max-width: 600px) {
       header.top img { height: 36px; }
       .featured { grid-template-columns: 1fr; }
-      .policy dl { grid-template-columns: 1fr; gap: 2px; }
-      .policy dt { margin-top: 8px; }
+      .game { padding: 14px; gap: 12px; }
+      .icon { width: 60px; height: 60px; border-radius: 14px; }
     }
   </style>
 </head>
 <body>
+  <a class="skip" href="#games">Skip to the games</a>
   <div class="wrap">
     <header class="top">
       <a href="/" aria-label="Enigvra Studio home">
         <img class="logo-light" src="assets/enigvra-logo-light.svg" alt="Enigvra Studio" width="144" height="44">
         <img class="logo-dark" src="assets/enigvra-logo-dark.svg" alt="Enigvra Studio" width="144" height="44">
       </a>
-      <nav><a href="#games">Games</a><a href="#privacy">Privacy</a><a href="#contact">Contact</a></nav>
+      <nav aria-label="Sections"><a href="#games">Games</a><a href="#online">Online</a><a href="#apps">Apps</a><a href="#studio">Studio</a><a href="#privacy">Privacy</a><a href="#contact">Contact</a></nav>
     </header>
 
-    <section class="hero">
-      <h1>Calm, fair games for Android.</h1>
-      <p>No energy bars, no wait timers, no accounts. Our games play offline, keep your progress on your phone, and never lock what you need to play behind a purchase.</p>
+    <main>
+    <section class="hero" aria-labelledby="hero-h">
+      <h1 id="hero-h">Calm, fair games for Android.</h1>
+      <p>Enigvra Studio is an independent game studio. No energy bars, no wait timers, no loot boxes, and nothing you need to play locked behind a purchase. Most of our games show no ads and collect no data at all: your progress stays on your phone.</p>
+      <ul class="stats">
+        <li><b>1</b><span>game on Google Play</span></li>
+        <li><b>38</b><span>games in development</span></li>
+        <li><b>34</b><span>with no ads and no data collected</span></li>
+        <li><b>2</b><span>with online multiplayer</span></li>
+      </ul>
     </section>
 
     <section aria-labelledby="featured-h">
       <h2 id="featured-h">On Google Play now</h2>
-      <p class="sub">Our neon circuit logic puzzle.</p>
+      <p class="sub">Our first released game, a neon circuit logic puzzle.</p>
       <div class="featured" id="sparklogic">
+        <img class="icon" src="assets/games/spark-logic.webp" alt="" width="88" height="88">
         <div>
           <h3>SPARKLOGIC</h3>
-          <p>Trace the circuit. Light every bulb. 1,000 campaign grids, five stages, the Daily Grid and Endless Surge. No account, no timers, no lives. <a href="sparklogic/">More about SparkLogic</a> &middot; <a href="#privacy-spark-logic">Privacy</a></p>
+          <p>Trace the circuit. Light every bulb. 1,000 campaign grids, five stages, the Daily Grid and Endless Surge. No account, no timers, no lives. Shows ads (with Google's consent form in the EEA, UK and Switzerland) and anonymous analytics you can switch off; <em>Ad-Free Forever</em> removes the ads. <a href="sparklogic/">More about SparkLogic</a> &middot; <a href="#privacy-spark-logic">Privacy</a></p>
         </div>
         <a class="cta" href="https://play.google.com/store/apps/details?id=com.bilalsafdar.sparklogic">Get it on Google Play</a>
       </div>
     </section>
 
+    <section id="online" aria-labelledby="online-h">
+      <h2 id="online-h">Play online with friends</h2>
+      <p class="sub">Two of our games add online multiplayer through our own server. Online play is always optional: everything else works offline without an account.</p>
+      <div class="online">
+        <article class="panel">
+          <h3><img src="assets/games/stickbot-brawl.webp" alt="" width="48" height="48">Stickbot Brawl</h3>
+          <ul>
+            <li><strong>Online matches:</strong> quick match against a random player, or add friends by name or player id and invite them.</li>
+            <li><strong>Friends &amp; clubs:</strong> see when friends come online, meet in a lobby, fight in clubs.</li>
+            <li><strong>Voice chat:</strong> push-to-talk in the lobby and the fight. The mic is off by default, Android asks first, and voice is relayed live, never recorded or stored.</li>
+            <li><strong>LAN Battle:</strong> two phones on the same Wi-Fi or hotspot, no server and no account needed.</li>
+            <li>No ads. Optional purchases through Google Play.</li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h3><img src="assets/games/vertex-racer.webp" alt="" width="48" height="48">B_RC: Vertex Racer</h3>
+          <ul>
+            <li><strong>1v1 online races:</strong> race a friend or a quick-match opponent down the same coast road.</li>
+            <li><strong>Sign in with Google</strong> or a unique name and password. Add friends by name, player id or Gmail address.</li>
+            <li><strong>Voice chat</strong> in the lobby and the race, only while MIC is on.</li>
+            <li>One banner ad on the menu screens, never while you drive, and anonymous analytics. Both ask for consent first in the EEA, UK and Switzerland. A one-time <em>Remove ads</em> purchase switches the banner off.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="note" style="margin-top:16px">Online accounts are for players aged 13 and over. We store only what online play needs (player name, a salted and hashed password, player id, friends list, match count, last sign-in) and never ask for your real name or phone number. Your IP address is used only to limit connections and is not stored. <strong>Delete your account at any time</strong> in the game's online screen; it is erased from the server immediately and from backups within 30 days.</p>
+    </section>
+
     <section id="games" aria-labelledby="games-h">
-      <h2 id="games-h">Our games</h2>
-      <p class="sub">Coming soon to Google Play. Every one plays offline with no ads; optional in-app purchases are made through Google Play.</p>
-      <ul class="games">
-      <li class="game" id="gate-and-go">
-        <img class="icon" src="assets/games/gate-and-go.png" alt="" width="72" height="72" loading="lazy">
+      <h2 id="games-h">Games in development</h2>
+      <p class="sub">Everything below is being built now and is coming to Google Play. Each card says plainly what the game does with ads, data and purchases.</p>
+      <div class="filters" role="group" aria-label="Filter games">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="nodata" aria-pressed="false">No ads &amp; no data</button>
+        <button type="button" data-filter="online" aria-pressed="false">Online</button>
+        <button type="button" data-filter="puzzle" aria-pressed="false">Puzzle</button>
+        <button type="button" data-filter="action" aria-pressed="false">Action &amp; racing</button>
+        <button type="button" data-filter="sim" aria-pressed="false">Tycoon &amp; sim</button>
+        <button type="button" data-filter="relax" aria-pressed="false">Creative &amp; relax</button>
+      </div>
+      <p class="count" id="count" aria-live="polite">Showing all 38 games.</p>
+      <ul class="games" id="gamelist">
+      <li class="game" id="stickbot-brawl" data-f="action online">
+        <img class="icon" src="assets/games/stickbot-brawl.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
         <div class="body">
-          <p class="genre">Tycoon</p>
+          <p class="genre">Fighting · Online <span class="status">In development</span></p>
+          <h3>Stickbot Brawl</h3>
+          <p class="tag">Beat every robot, then beat your friends.</p>
+          <p class="line">Landscape 2.5D robot fights across two arenas. Play the robots offline, battle on the same Wi-Fi with LAN Battle, or go online: quick match, friends, invites, clubs and push-to-talk voice in the lobby and fight.</p>
+          <ul class="chips"><li class="net">Online &amp; LAN matches</li><li class="net">Optional account (13+)</li><li class="ok">No ads</li><li>Optional purchases</li></ul>
+          <p class="links"><a href="#privacy-stickbot-brawl">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/stickbot-brawl.html">Full policy</a></p>
+        </div>
+      </li>
+      <li class="game" id="vertex-racer" data-f="action online">
+        <img class="icon" src="assets/games/vertex-racer.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Racing · Online <span class="status">In development</span></p>
+          <h3>B_RC: Vertex Racer</h3>
+          <p class="tag">Gas and brake. The road does the rest.</p>
+          <p class="line">A throttle-only racer down hand-painted 1930s coast roads over the sea, written in C++ on Godot. Ten cars, five routes, races against AI, and 1v1 online races with friends (Sign in with Google or a name and password).</p>
+          <ul class="chips"><li class="net">Online 1v1 races</li><li class="net">Optional account (13+)</li><li class="warn">Banner ads on menus</li><li class="warn">Analytics, with consent</li></ul>
+          <p class="links"><a href="#privacy-vertex-racer">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/vertex-racer.html">Full policy</a></p>
+        </div>
+      </li>
+      <li class="game" id="unjam-lot" data-f="puzzle nodata">
+        <img class="icon" src="assets/games/unjam-lot.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Puzzle <span class="status">In development</span></p>
+          <h3>Unjam Lot</h3>
+          <p class="tag">Clear the jam, one car at a time.</p>
+          <p class="line">A flat, minimal parking-lot puzzle with light and dark looks, every level open from the start, unlimited undo and free hints.</p>
+          <ul class="chips"><li class="ok">No ads, ever</li><li class="ok">No data collected</li><li>Works offline</li><li>Optional tip</li></ul>
+          <p class="links"><a href="#privacy-unjam-lot">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/unjam-lot.html">Full policy</a></p>
+        </div>
+      </li>
+      <li class="game" id="block-buster-match" data-f="puzzle nodata">
+        <img class="icon" src="assets/games/block-buster-match.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Puzzle <span class="status">In development</span></p>
+          <h3>Block Buster Match</h3>
+          <p class="tag">Place, clear, burst.</p>
+          <p class="line">A block puzzle whose board grows from 8&times;8 to 12&times;12 over 100 levels, then turns into 60 hex levels and endless play. Every hand is proven to fit. The app does not even ask for internet access.</p>
+          <ul class="chips"><li class="ok">No ads, ever</li><li class="ok">No data collected</li><li>Works offline</li><li>Optional tip</li></ul>
+          <p class="links"><a href="#privacy-block-buster-match">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/block-buster-match.html">Full policy</a></p>
+        </div>
+      </li>
+      <li class="game" id="flag-triple-match" data-f="puzzle nodata">
+        <img class="icon" src="assets/games/flag-triple-match.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Puzzle <span class="status">In development</span></p>
+          <h3>Flag Triple Match</h3>
+          <p class="tag">Match three flags, fill your Flag Book.</p>
+          <p class="line">A calm 3D flag-matching puzzle in night and day themes. Shake, Undo and Magnet are free and unlimited, every level is open, and Endless starts when you clear them all.</p>
+          <ul class="chips"><li class="ok">No ads, ever</li><li class="ok">No data collected</li><li>Works offline</li><li>Optional tip</li></ul>
+          <p class="links"><a href="#privacy-flag-triple-match">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/flag-triple-match.html">Full policy</a></p>
+        </div>
+      </li>
+      <li class="game" id="cut-and-drop" data-f="puzzle nodata">
+        <img class="icon" src="assets/games/cut-and-drop.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Puzzle <span class="status">In development</span></p>
+          <h3>Cut &amp; Drop</h3>
+          <p class="tag">Cut the rope, drop the ball.</p>
+          <p class="line">1,200 hard rope-cutting physics levels, each proven winnable with three stars by a solver. Instant restart, no timer.</p>
+          <ul class="chips"><li class="ok">No ads, ever</li><li class="ok">No data collected</li><li>Works offline</li><li>Optional tip</li></ul>
+          <p class="links"><a href="#privacy-cut-and-drop">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/cut-and-drop.html">Full policy</a></p>
+        </div>
+      </li>
+      <li class="game" id="gate-and-go" data-f="sim nodata">
+        <img class="icon" src="assets/games/gate-and-go.png" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Tycoon <span class="status">In development</span></p>
           <h3>Gate &amp; Go</h3>
           <p class="tag">Build your airport. Guide every plane.</p>
-          <p class="line">An airport tycoon where you also run the apron: draw a taxi route for every plane, sign airlines, grow three airports.</p>
-          <ul class="chips"><li>Offline</li><li>No ads</li><li>Optional in-app purchases</li></ul>
-          <p class="links"><span class="soon">Coming soon to Google Play</span> <a href="#privacy-gate-and-go">Privacy</a></p>
+          <p class="line">An airport tycoon where you also run the apron: draw a taxi route for every plane, sign eight airlines, grow three airports, plus 30 Challenge shifts and Survival.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li><li>Optional purchases</li></ul>
+          <p class="links"><a href="#privacy-gate-and-go">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/gate-and-go.html">Full policy</a></p>
         </div>
       </li>
-      <li class="game" id="studio-tycoon">
-        <img class="icon" src="assets/games/studio-tycoon.png" alt="" width="72" height="72" loading="lazy">
+      <li class="game" id="studio-tycoon" data-f="sim nodata">
+        <img class="icon" src="assets/games/studio-tycoon.png" alt="" width="72" height="72" loading="lazy" decoding="async">
         <div class="body">
-          <p class="genre">Tycoon</p>
+          <p class="genre">Tycoon <span class="status">In development</span></p>
           <h3>Studio Tycoon</h3>
           <p class="tag">From a 1984 bedroom to a city tower.</p>
-          <p class="line">Run a game studio in a live low-poly 3D office: pitch, build, review, release, and beat four rival studios.</p>
-          <ul class="chips"><li>Offline</li><li>No ads</li><li>Optional in-app purchases</li></ul>
-          <p class="links"><span class="soon">Coming soon to Google Play</span> <a href="#privacy-studio-tycoon">Privacy</a></p>
+          <p class="line">Run a software company in a live low-poly 3D office: take client jobs, ship, maintain what you built for a monthly fee, and beat four rival studios.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li><li>Optional purchases</li></ul>
+          <p class="links"><a href="#privacy-studio-tycoon">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/studio-tycoon.html">Full policy</a></p>
         </div>
       </li>
-      <li class="game" id="cozy-rooms">
-        <img class="icon" src="assets/games/cozy-rooms.png" alt="" width="72" height="72" loading="lazy">
+      <li class="game" id="cozy-rooms" data-f="relax nodata">
+        <img class="icon" src="assets/games/cozy-rooms.png" alt="" width="72" height="72" loading="lazy" decoding="async">
         <div class="body">
-          <p class="genre">Design</p>
+          <p class="genre">Design <span class="status">In development</span></p>
           <h3>Cozy Rooms</h3>
           <p class="tag">Design cozy homes for your clients.</p>
-          <p class="line">An offline isometric decorating game: declutter, unbox, place furniture and reveal the makeover. No timers, no judgement.</p>
-          <ul class="chips"><li>Offline</li><li>No ads</li><li>Optional in-app purchases</li></ul>
-          <p class="links"><span class="soon">Coming soon to Google Play</span> <a href="#privacy-cozy-rooms">Privacy</a></p>
+          <p class="line">An isometric decorating game: declutter, unbox, place 84 original pieces and reveal the makeover. 18 Career clients, Endless and a daily brief. No timers, no judgement.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li><li>Optional purchases</li></ul>
+          <p class="links"><a href="#privacy-cozy-rooms">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/cozy-rooms.html">Full policy</a></p>
         </div>
       </li>
-      <li class="game" id="tiny-canvas">
-        <img class="icon" src="assets/games/tiny-canvas.png" alt="" width="72" height="72" loading="lazy">
+      <li class="game" id="tiny-canvas" data-f="relax nodata">
+        <img class="icon" src="assets/games/tiny-canvas.png" alt="" width="72" height="72" loading="lazy" decoding="async">
         <div class="body">
-          <p class="genre">Creative</p>
+          <p class="genre">Creative <span class="status">In development</span></p>
           <h3>Tiny Canvas</h3>
           <p class="tag">Colour by number, join the stars, free draw.</p>
-          <p class="line">Over 1,000 pixel pictures and 1,153 Star Weave puzzles, a daily picture and a free-draw canvas. Calm and offline.</p>
-          <ul class="chips"><li>Offline</li><li>No ads</li><li>Optional in-app purchases</li></ul>
-          <p class="links"><span class="soon">Coming soon to Google Play</span> <a href="#privacy-tiny-canvas">Privacy</a></p>
+          <p class="line">1,044 pixel pictures in 33 packs, 1,153 Star Weave puzzles, a daily picture and a free-draw canvas.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li><li>Optional purchases</li></ul>
+          <p class="links"><a href="#privacy-tiny-canvas">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/tiny-canvas.html">Full policy</a></p>
         </div>
       </li>
-      <li class="game" id="last-outpost">
-        <img class="icon" src="assets/games/last-outpost.png" alt="" width="72" height="72" loading="lazy">
+      <li class="game" id="last-outpost" data-f="action nodata">
+        <img class="icon" src="assets/games/last-outpost.png" alt="" width="72" height="72" loading="lazy" decoding="async">
         <div class="body">
-          <p class="genre">Action</p>
+          <p class="genre">Action · Strategy <span class="status">In development</span></p>
           <h3>Last Outpost</h3>
           <p class="tag">Hold the line.</p>
           <p class="line">Soldier defence across 120 missions with turrets and traps, plus Conquest: a tower war on low-poly islands.</p>
-          <ul class="chips"><li>Offline</li><li>No ads</li><li>Optional in-app purchases</li></ul>
-          <p class="links"><span class="soon">Coming soon to Google Play</span> <a href="#privacy-last-outpost">Privacy</a></p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li><li>Optional purchases</li></ul>
+          <p class="links"><a href="#privacy-last-outpost">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/last-outpost.html">Full policy</a></p>
         </div>
       </li>
-      <li class="game" id="stickbot-brawl">
-        <img class="icon" src="assets/games/stickbot-brawl.svg" alt="" width="72" height="72" loading="lazy">
+      <li class="game" id="place-it-right" data-f="puzzle nodata">
+        <img class="icon" src="assets/games/place-it-right.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
         <div class="body">
-          <p class="genre">Fighting</p>
-          <h3>Stickbot Brawl</h3>
-          <p class="tag">Beat every robot.</p>
-          <p class="line">Landscape 2.5D robot fights across two arenas: punch, kick, block, and win paint jobs for your bot.</p>
-          <ul class="chips"><li>Offline</li><li>No ads</li><li>Optional in-app purchases</li></ul>
-          <p class="links"><span class="soon">Coming soon to Google Play</span> <a href="#privacy-stickbot-brawl">Privacy</a></p>
-        </div>
-      </li>
-      <li class="game" id="cut-and-drop">
-        <img class="icon" src="assets/games/cut-and-drop.svg" alt="" width="72" height="72" loading="lazy">
-        <div class="body">
-          <p class="genre">Puzzle</p>
-          <h3>Cut &amp; Drop</h3>
-          <p class="tag">Cut the rope, drop the ball.</p>
-          <p class="line">1,200 hard rope-cutting physics levels, each proven winnable with three stars. Instant restart, no timer.</p>
-          <ul class="chips"><li>Offline</li><li>No ads</li><li>Optional in-app purchases</li></ul>
-          <p class="links"><span class="soon">Coming soon to Google Play</span> <a href="#privacy-cut-and-drop">Privacy</a></p>
-        </div>
-      </li>
-      <li class="game" id="unjam-lot">
-        <img class="icon" src="assets/games/unjam-lot.svg" alt="" width="72" height="72" loading="lazy">
-        <div class="body">
-          <p class="genre">Puzzle</p>
-          <h3>Unjam Lot</h3>
-          <p class="tag">Clear the jam, one car at a time.</p>
-          <p class="line">A flat, minimal parking-lot puzzle with a growing grid, unlimited undo and free hints.</p>
-          <ul class="chips"><li>Offline</li><li>No ads</li><li>Optional in-app purchases</li></ul>
-          <p class="links"><span class="soon">Coming soon to Google Play</span> <a href="#privacy-unjam-lot">Privacy</a></p>
-        </div>
-      </li>
-      <li class="game" id="place-it-right">
-        <img class="icon" src="assets/games/place-it-right.svg" alt="" width="72" height="72" loading="lazy">
-        <div class="body">
-          <p class="genre">Puzzle</p>
+          <p class="genre">Puzzle <span class="status">In development</span></p>
           <h3>Place It Right</h3>
           <p class="tag">Every piece has its place.</p>
           <p class="line">Drag coloured pieces onto their outlines, earn mosaic tiles in daily quests and unlock new boards. Free, unlimited hints.</p>
-          <ul class="chips"><li>Offline</li><li>No ads</li><li>Optional in-app purchases</li></ul>
-          <p class="links"><span class="soon">Coming soon to Google Play</span> <a href="#privacy-place-it-right">Privacy</a></p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li><li>Optional purchases</li></ul>
+          <p class="links"><a href="#privacy-place-it-right">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/place-it-right.html">Full policy</a></p>
+        </div>
+      </li>
+      <li class="game" id="pitch-alchemy" data-f="action nodata">
+        <img class="icon" src="assets/games/pitch-alchemy.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Sports <span class="status">In development</span></p>
+          <h3>Pitch Alchemy</h3>
+          <p class="tag">Your player. Your team. Every match.</p>
+          <p class="line">5-a-side cage football: create one player and grow them through an offline AI league under the floodlights.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
+          <p class="links"><a href="#privacy-pitch-alchemy">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/pitch-alchemy.html">Full policy</a></p>
+        </div>
+      </li>
+      <li class="game" id="midnight-mile" data-f="puzzle action nodata">
+        <img class="icon" src="assets/games/echo-rush.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Puzzle · Driving <span class="status">In development</span></p>
+          <h3>Midnight Mile: Lumen Bay</h3>
+          <p class="tag">Every drive you finish drives again.</p>
+          <p class="line">A time-based traffic puzzle in a coastal town at night: each finished drive comes back as a moving car while you drive the next one, all on one shared clock.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
+          <p class="links"><a href="#privacy-echo-rush">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/echo-rush.html">Full policy</a></p>
+        </div>
+      </li>
+      <li class="game" id="animal-chaos" data-f="action nodata">
+        <img class="icon" src="assets/games/tempo-hare.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Stealth · Action <span class="status">In development</span></p>
+          <h3>Animal Chaos: The Great Escape</h3>
+          <p class="tag">Lead the zoo out.</p>
+          <p class="line">Lead a parade of zoo animals past the keepers' vision cones, free caged friends with their own powers, and cause as much chaos as you can.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
+          <p class="links"><a href="#privacy-tempo-hare">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/tempo-hare.html">Full policy</a></p>
+        </div>
+      </li>
+      <li class="game" id="sniper-mission" data-f="action nodata">
+        <img class="icon" src="assets/games/ricochet-sniper.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Action <span class="status">In development</span></p>
+          <h3>Sniper Mission</h3>
+          <p class="tag">Shoot. Survive. Win.</p>
+          <p class="line">Rooftop sniper missions in a golden-hour city: pick out the gangsters, protect the hostages, and earn gear and reticle colours.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
+          <p class="links"><a href="#privacy-ricochet-sniper">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/ricochet-sniper.html">Full policy</a></p>
+        </div>
+      </li>
+      <li class="game" id="ink-line" data-f="puzzle nodata">
+        <img class="icon" src="assets/games/ink-line.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Puzzle · Physics <span class="status">In development</span></p>
+          <h3>Ink Line</h3>
+          <p class="tag">Draw it. Drop it. Solve it.</p>
+          <p class="line">Draw a line and it becomes a real physics object: guide the ball to the cup past spikes and crates. Every level ships with a proven solution.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
+          <p class="links"><a href="#privacy-ink-line">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/ink-line.html">Full policy</a></p>
+        </div>
+      </li>
+      <li class="game" id="rain-haven" data-f="relax nodata">
+        <img class="icon" src="assets/games/rain-haven.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Relax · Sleep <span class="status">In development</span></p>
+          <h3>Rain Haven</h3>
+          <p class="tag">Sounds for relaxing and sleeping.</p>
+          <p class="line">Seven sections of mixable sounds (rain, nature and more), each with its own sliders and painted wallpapers, that keep playing with the screen off.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
+          <p class="links"><a href="#privacy-rain-haven">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/rain-haven.html">Full policy</a></p>
+        </div>
+      </li>
+      <li class="game" id="slice-empire" data-f="sim nodata">
+        <img class="icon" src="assets/games/slice-empire.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Idle tycoon <span class="status">In development</span></p>
+          <h3>Slice Empire</h3>
+          <p class="tag">From one oven to a pizza empire.</p>
+          <p class="line">Carry pizzas from the oven to the counter, buy upgrades and cooks, and open branches for a permanent bonus.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
+          <p class="links"><a href="#privacy-slice-empire">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/slice-empire.html">Full policy</a></p>
+        </div>
+      </li>
+      <li class="game" id="blaze-assembly" data-f="relax">
+        <img class="icon" src="assets/games/blaze-assembly.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Idle · Arcade <span class="status">In development</span></p>
+          <h3>Blaze Assembly</h3>
+          <p class="tag">Idle sparkler art.</p>
+          <p class="line">The Glow Crew plants sparklers along a glowing outline; at sunset you light the fuse and the shape burns into a light-painting you keep.</p>
+          <ul class="chips"><li class="warn">Ads</li><li class="warn">Analytics</li><li>Consent form in EEA/UK/CH</li><li>Optional purchases</li></ul>
+          <p class="links"><a href="#privacy-blaze-assembly">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/blaze-assembly.html">Full policy</a></p>
+        </div>
+      </li>
+      <li class="game" id="netops-lab" data-f="sim">
+        <img class="icon" src="assets/games/netops-lab.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Simulation · Learning <span class="status">In development</span></p>
+          <h3>NetOps Lab</h3>
+          <p class="tag">Be the network engineer.</p>
+          <p class="line">Fix office network tickets on a live topology with real Cisco IOS and Linux commands. CCNA practice that is fun to play.</p>
+          <ul class="chips"><li class="warn">Ads</li><li class="warn">Analytics</li><li>Consent form in EEA/UK/CH</li><li>Optional purchases</li></ul>
+          <p class="links"><a href="#privacy-pipeline-pioneers">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/pipeline-pioneers.html">Full policy</a></p>
+        </div>
+      </li>
+      <li class="game" id="glow-huddle" data-f="action nodata">
+        <img class="icon" src="assets/games/glow-huddle.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Action · Survival <span class="status">In development</span></p>
+          <h3>Glow Huddle</h3>
+          <p class="tag">Keep the lantern lit.</p>
+          <p class="line">Cute-horror 3D cave survival: tap the monsters creeping into the lantern light, buy guns and upgrades between nights. Story, Endless and Extreme.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
+          <p class="links"><span class="soon">Privacy policy published before release</span></p>
+        </div>
+      </li>
+      <li class="game" id="handset-hustle" data-f="sim nodata">
+        <img class="icon" src="assets/games/handset-hustle.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Tycoon <span class="status">In development</span></p>
+          <h3>Handset Hustle</h3>
+          <p class="tag">Run a phone company from the year 2000.</p>
+          <p class="line">Research six component lines, design phones, upgrade your factory and stores, and out-sell three AI rivals as the market's taste shifts.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
+          <p class="links"><span class="soon">Privacy policy published before release</span></p>
+        </div>
+      </li>
+      <li class="game" id="borrowed-footstep" data-f="puzzle nodata">
+        <img class="icon" src="assets/games/borrowed-footstep.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Puzzle-platformer <span class="status">In development</span></p>
+          <h3>The Borrowed Footstep</h3>
+          <p class="tag">Your echo knows the way.</p>
+          <p class="line">A time-loop platformer: every move is recorded and replayed by your echo. Use it to hold plates and open doors. 20 levels in two chapters.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
+          <p class="links"><span class="soon">Privacy policy published before release</span></p>
+        </div>
+      </li>
+      <li class="game" id="dont-touch-my-shadow" data-f="puzzle nodata">
+        <img class="icon" src="assets/games/dont-touch-my-shadow.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Puzzle-platformer <span class="status">In development</span></p>
+          <h3>Don't Touch My Shadow</h3>
+          <p class="tag">Your shadow has other plans.</p>
+          <p class="line">Your shadow always falls opposite the light. Walk, climb and swap lamps to park it in the glowing frame. 30 handcrafted levels in three places.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
+          <p class="links"><span class="soon">Privacy policy published before release</span></p>
+        </div>
+      </li>
+      <li class="game" id="butter-side-up" data-f="action nodata">
+        <img class="icon" src="assets/games/butter-side-up.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Physics arcade <span class="status">In development</span></p>
+          <h3>Butter Side Up</h3>
+          <p class="tag">Land it butter side up.</p>
+          <p class="line">A 3D kitchen physics game: launch toast from a giant toaster, spin it in flight and land it on the plate. 20 levels in four chapters.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
+          <p class="links"><span class="soon">Privacy policy published before release</span></p>
+        </div>
+      </li>
+      <li class="game" id="cart-corral" data-f="puzzle nodata">
+        <img class="icon" src="assets/games/cart-corral.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Puzzle · 3D <span class="status">In development</span></p>
+          <h3>Cart Corral</h3>
+          <p class="tag">Every cart in its bay.</p>
+          <p class="line">A precision-parking puzzle: push heavy, wayward shopping carts into the right bays of the shelter. 20 lots in four worlds.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
+          <p class="links"><span class="soon">Privacy policy published before release</span></p>
+        </div>
+      </li>
+      <li class="game" id="duck-traffic-controller" data-f="puzzle nodata">
+        <img class="icon" src="assets/games/duck-traffic-controller.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Puzzle · 3D <span class="status">In development</span></p>
+          <h3>Duck Traffic Controller</h3>
+          <p class="tag">Turn the taps, steer the ducks.</p>
+          <p class="line">Rubber ducks in a bathtub must reach their own coloured gates. You never touch them: you turn taps that make the currents.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
+          <p class="links"><span class="soon">Privacy policy published before release</span></p>
+        </div>
+      </li>
+      <li class="game" id="one-trip-only" data-f="puzzle nodata">
+        <img class="icon" src="assets/games/one-trip-only.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Puzzle · 3D <span class="status">In development</span></p>
+          <h3>One Trip Only</h3>
+          <p class="tag">Everything in the lift. One trip.</p>
+          <p class="line">A moving-day packing puzzle: fit absurd household objects into a small lift in a single trip. Planning, not reflexes.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
+          <p class="links"><span class="soon">Privacy policy published before release</span></p>
+        </div>
+      </li>
+      <li class="game" id="dont-let-him-escape" data-f="puzzle nodata">
+        <img class="icon" src="assets/games/dont-let-him-escape.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Planning puzzle <span class="status">In development</span></p>
+          <h3>Please Don't Let Him Escape</h3>
+          <p class="tag">Keep him in the jar.</p>
+          <p class="line">Place blocks, planks, springs and cheese inside a glass jar, press Start, and keep the little creature in until time runs out. 30 jars.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
+          <p class="links"><span class="soon">Privacy policy published before release</span></p>
+        </div>
+      </li>
+      <li class="game" id="dont-wake-the-soup" data-f="puzzle nodata">
+        <img class="icon" src="assets/games/dont-wake-the-soup.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Timing puzzle <span class="status">In development</span></p>
+          <h3>Don't Wake the Soup</h3>
+          <p class="tag">Shh. The soup is sleeping.</p>
+          <p class="line">Add the recipe to a sleeping soup without waking it: lower each ingredient gently and work with its sleep rhythm. 20 recipes.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
+          <p class="links"><span class="soon">Privacy policy published before release</span></p>
+        </div>
+      </li>
+      <li class="game" id="last-ice-cube" data-f="puzzle nodata">
+        <img class="icon" src="assets/games/last-ice-cube.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Survival puzzle <span class="status">In development</span></p>
+          <h3>The Last Ice Cube</h3>
+          <p class="tag">Reach the fridge before you melt.</p>
+          <p class="line">Every tile melts you a little. Plan your route across 20 miniature kitchens past stoves, puddles and fans.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
+          <p class="links"><span class="soon">Privacy policy published before release</span></p>
+        </div>
+      </li>
+      <li class="game" id="one-room-one-lie" data-f="puzzle nodata">
+        <img class="icon" src="assets/games/one-room-one-lie.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Observation mystery <span class="status">In development</span></p>
+          <h3>One Room, One Lie</h3>
+          <p class="tag">One thing here cannot be.</p>
+          <p class="line">Every room hides exactly one impossible detail: a shadow toward the light, a clock with 13 hours. Find it.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
+          <p class="links"><span class="soon">Privacy policy published before release</span></p>
+        </div>
+      </li>
+      <li class="game" id="pigeon-knows" data-f="puzzle nodata">
+        <img class="icon" src="assets/games/pigeon-knows.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Observation mystery <span class="status">In development</span></p>
+          <h3>The Pigeon Knows</h3>
+          <p class="tag">Watch the pigeon. Catch the thief.</p>
+          <p class="line">Memorise the room, watch the pigeon, then work out what it stole or hid. Every real thief has a tell.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
+          <p class="links"><span class="soon">Privacy policy published before release</span></p>
+        </div>
+      </li>
+      <li class="game" id="return-my-face" data-f="puzzle nodata">
+        <img class="icon" src="assets/games/return-my-face.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Funny puzzle <span class="status">In development</span></p>
+          <h3>Return My Face</h3>
+          <p class="tag">Put the right face on.</p>
+          <p class="line">Build the right expression for each little situation from eyes, brows, noses and mouths, and enjoy the reaction when you get it wrong.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
+          <p class="links"><span class="soon">Privacy policy published before release</span></p>
+        </div>
+      </li>
+      <li class="game" id="tiny-ghost-job" data-f="puzzle nodata">
+        <img class="icon" src="assets/games/tiny-ghost-job.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Stealth comedy <span class="status">In development</span></p>
+          <h3>The Tiny Ghost Has a Job</h3>
+          <p class="tag">Deliver the papers. Don't get noticed.</p>
+          <p class="line">A tiny office ghost carries documents to the gold desk and escapes by the vent, out of sight of the humans. 20 missions.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
+          <p class="links"><span class="soon">Privacy policy published before release</span></p>
+        </div>
+      </li>
+      <li class="game" id="unpaid-ant" data-f="puzzle nodata">
+        <img class="icon" src="assets/games/unpaid-ant.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Physics puzzle <span class="status">In development</span></p>
+          <h3>The Unpaid Ant</h3>
+          <p class="tag">Small ant. Big deliveries.</p>
+          <p class="line">Push, pull and carry crumbs, seeds and sugar cubes through a giant human world. Heavier loads slow you down. 10 missions.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
+          <p class="links"><span class="soon">Privacy policy published before release</span></p>
+        </div>
+      </li>
+      <li class="game" id="wrong-vending-machine" data-f="puzzle nodata">
+        <img class="icon" src="assets/games/wrong-vending-machine.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <div class="body">
+          <p class="genre">Combination puzzle <span class="status">In development</span></p>
+          <h3>Wrong Vending Machine</h3>
+          <p class="tag">Two things in. Something odd out.</p>
+          <p class="line">Combine two objects in a strange vending machine to make what the customer ordered. Twelve hand-drawn orders.</p>
+          <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
+          <p class="links"><span class="soon">Privacy policy published before release</span></p>
         </div>
       </li>
       </ul>
+      <p class="note" style="margin-top:20px"><strong>No ads, ever, and no data collected:</strong> Unjam Lot, Block Buster Match, Flag Triple Match and Cut &amp; Drop have no ad SDK, no analytics, no account and no tracking, and do not request the advertising ID. Every level is open and undo is free. The only thing for sale is an optional one-time tip through Google Play that unlocks supporter skins.</p>
     </section>
 
-    <section id="privacy" aria-labelledby="privacy-h">
-      <h2 id="privacy-h">Privacy</h2>
-      <p class="sub">The short version for each game. Every full policy, including our other apps, is at <a href="https://bilalsafdar4130.github.io/privacy-policies/">bilalsafdar4130.github.io/privacy-policies</a>.</p>
-      <div class="note">Our games have no accounts and send us nothing. When you buy something in a game, Google Play takes the payment under its own terms; we never see your card or billing details. Questions or a data request: <a href="mailto:bilalsafdar3014@gmail.com">bilalsafdar3014@gmail.com</a>.</div>
-      <div class="policies">
-      <details class="policy" id="privacy-gate-and-go">
-        <summary><span>Gate &amp; Go</span><span class="pill">No data collected</span></summary>
-        <dl>
-          <dt>What it keeps</dt><dd>Progress and settings, stored <strong>only on your device</strong>. Nothing is sent to us.</dd>
-          <dt>Ads and analytics</dt><dd>None. No advertising SDK, no analytics, no advertising ID, no account.</dd>
-          <dt>Purchases</dt><dd>Optional, one-time, through <strong>Google Play Billing</strong> (Company Cash, Investor Deal, Every Livery). Google Play processes the payment; the game never sees your payment details. Everything for sale can also be earned by playing.</dd>
-          <dt>Delete your data</dt><dd>In the game: <em>Privacy &amp; data &rarr; Delete my data</em> (tap twice). Purchases stay with your Google account; <em>Restore purchases</em> brings them back.</dd>
-        </dl>
-        <p><a href="https://bilalsafdar4130.github.io/privacy-policies/gate-and-go.html">Read the full Gate &amp; Go privacy policy</a></p>
-      </details>
-      <details class="policy" id="privacy-studio-tycoon">
-        <summary><span>Studio Tycoon</span><span class="pill">No data collected</span></summary>
-        <dl>
-          <dt>What it keeps</dt><dd>Progress and settings, stored <strong>only on your device</strong>. Nothing is sent to us.</dd>
-          <dt>Ads and analytics</dt><dd>None. No advertising SDK, no analytics, no advertising ID, no account.</dd>
-          <dt>Purchases</dt><dd>Optional, one-time, through <strong>Google Play Billing</strong> (Angel Investor, Big Publisher Deal, Style Pack). Google Play processes the payment; the game never sees your payment details. Everything for sale can also be earned by playing.</dd>
-          <dt>Delete your data</dt><dd>In the game: <em>Privacy &amp; data &rarr; Delete my data</em> (tap twice). Purchases stay with your Google account; <em>Restore purchases</em> brings them back.</dd>
-        </dl>
-        <p><a href="https://bilalsafdar4130.github.io/privacy-policies/studio-tycoon.html">Read the full Studio Tycoon privacy policy</a></p>
-      </details>
-      <details class="policy" id="privacy-cozy-rooms">
-        <summary><span>Cozy Rooms</span><span class="pill">No data collected</span></summary>
-        <dl>
-          <dt>What it keeps</dt><dd>Progress and settings, stored <strong>only on your device</strong>. Nothing is sent to us.</dd>
-          <dt>Ads and analytics</dt><dd>None. No advertising SDK, no analytics, no advertising ID, no account.</dd>
-          <dt>Purchases</dt><dd>Optional, one-time, through <strong>Google Play Billing</strong> (Coin Pouch, Every Finish). Google Play processes the payment; the game never sees your payment details. Everything for sale can also be earned by playing.</dd>
-          <dt>Delete your data</dt><dd>In the game: <em>Privacy &amp; data &rarr; Delete my data</em> (tap twice). Purchases stay with your Google account; <em>Restore purchases</em> brings them back.</dd>
-        </dl>
-        <p><a href="https://bilalsafdar4130.github.io/privacy-policies/cozy-rooms.html">Read the full Cozy Rooms privacy policy</a></p>
-      </details>
-      <details class="policy" id="privacy-tiny-canvas">
-        <summary><span>Tiny Canvas</span><span class="pill">No data collected</span></summary>
-        <dl>
-          <dt>What it keeps</dt><dd>Progress and settings, stored <strong>only on your device</strong>. Nothing is sent to us.</dd>
-          <dt>Ads and analytics</dt><dd>None. No advertising SDK, no analytics, no advertising ID, no account.</dd>
-          <dt>Purchases</dt><dd>Optional, one-time, through <strong>Google Play Billing</strong> (Every Pack, Supporter Pack). Google Play processes the payment; the game never sees your payment details. Everything for sale can also be earned by playing.</dd>
-          <dt>Delete your data</dt><dd>In the game: <em>Privacy &amp; data &rarr; Delete my data</em> (tap twice). Purchases stay with your Google account; <em>Restore purchases</em> brings them back.</dd>
-        </dl>
-        <p><a href="https://bilalsafdar4130.github.io/privacy-policies/tiny-canvas.html">Read the full Tiny Canvas privacy policy</a></p>
-      </details>
-      <details class="policy" id="privacy-last-outpost">
-        <summary><span>Last Outpost</span><span class="pill">No data collected</span></summary>
-        <dl>
-          <dt>What it keeps</dt><dd>Progress and settings, stored <strong>only on your device</strong>. Nothing is sent to us.</dd>
-          <dt>Ads and analytics</dt><dd>None. No advertising SDK, no analytics, no advertising ID, no account.</dd>
-          <dt>Purchases</dt><dd>Optional, one-time, through <strong>Google Play Billing</strong> (Supply Crate, Supply Drop, Every Operator). Google Play processes the payment; the game never sees your payment details. Everything for sale can also be earned by playing.</dd>
-          <dt>Delete your data</dt><dd>In the game: <em>Privacy &amp; data &rarr; Delete my data</em> (tap twice). Purchases stay with your Google account; <em>Restore purchases</em> brings them back.</dd>
-        </dl>
-        <p><a href="https://bilalsafdar4130.github.io/privacy-policies/last-outpost.html">Read the full Last Outpost privacy policy</a></p>
-      </details>
-      <details class="policy" id="privacy-stickbot-brawl">
-        <summary><span>Stickbot Brawl</span><span class="pill">No data collected</span></summary>
-        <dl>
-          <dt>What it keeps</dt><dd>Progress and settings, stored <strong>only on your device</strong>. Nothing is sent to us.</dd>
-          <dt>Ads and analytics</dt><dd>None. No advertising SDK, no analytics, no advertising ID, no account.</dd>
-          <dt>Purchases</dt><dd>Optional, one-time, through <strong>Google Play Billing</strong> (Coin Bag, Coin Vault, Every Paint Job). Google Play processes the payment; the game never sees your payment details. Everything for sale can also be earned by playing.</dd>
-          <dt>Delete your data</dt><dd>In the game: <em>Privacy &amp; data &rarr; Delete my data</em> (tap twice). Purchases stay with your Google account; <em>Restore purchases</em> brings them back.</dd>
-        </dl>
-        <p><a href="https://bilalsafdar4130.github.io/privacy-policies/stickbot-brawl.html">Read the full Stickbot Brawl privacy policy</a></p>
-      </details>
-      <details class="policy" id="privacy-cut-and-drop">
-        <summary><span>Cut &amp; Drop</span><span class="pill">No data collected</span></summary>
-        <dl>
-          <dt>What it keeps</dt><dd>Progress and settings, stored <strong>only on your device</strong>. Nothing is sent to us.</dd>
-          <dt>Ads and analytics</dt><dd>None. No advertising SDK, no analytics, no advertising ID, no account.</dd>
-          <dt>Purchases</dt><dd>Optional, one-time, through <strong>Google Play Billing</strong> (Hints Anytime, Open Every Level, Supporter Pack). Google Play processes the payment; the game never sees your payment details. Everything for sale can also be earned by playing.</dd>
-          <dt>Delete your data</dt><dd>In the game: <em>Privacy &amp; data &rarr; Delete my data</em> (tap twice). Purchases stay with your Google account; <em>Restore purchases</em> brings them back.</dd>
-        </dl>
-        <p><a href="https://bilalsafdar4130.github.io/privacy-policies/cut-and-drop.html">Read the full Cut &amp; Drop privacy policy</a></p>
-      </details>
-      <details class="policy" id="privacy-unjam-lot">
-        <summary><span>Unjam Lot</span><span class="pill">No data collected</span></summary>
-        <dl>
-          <dt>What it keeps</dt><dd>Progress and settings, stored <strong>only on your device</strong>. Nothing is sent to us.</dd>
-          <dt>Ads and analytics</dt><dd>None. No advertising SDK, no analytics, no advertising ID, no account.</dd>
-          <dt>Purchases</dt><dd>Optional, one-time, through <strong>Google Play Billing</strong> (Coin Stack, Coin Tower, Every Colour). Google Play processes the payment; the game never sees your payment details. Everything for sale can also be earned by playing.</dd>
-          <dt>Delete your data</dt><dd>In the game: <em>Privacy &amp; data &rarr; Delete my data</em> (tap twice). Purchases stay with your Google account; <em>Restore purchases</em> brings them back.</dd>
-        </dl>
-        <p><a href="https://bilalsafdar4130.github.io/privacy-policies/unjam-lot.html">Read the full Unjam Lot privacy policy</a></p>
-      </details>
-      <details class="policy" id="privacy-place-it-right">
-        <summary><span>Place It Right</span><span class="pill">No data collected</span></summary>
-        <dl>
-          <dt>What it keeps</dt><dd>Progress and settings, stored <strong>only on your device</strong>. Nothing is sent to us.</dd>
-          <dt>Ads and analytics</dt><dd>None. No advertising SDK, no analytics, no advertising ID, no account.</dd>
-          <dt>Purchases</dt><dd>Optional, one-time, through <strong>Google Play Billing</strong> (Every Theme, Supporter Pack). Google Play processes the payment; the game never sees your payment details. Everything for sale can also be earned by playing.</dd>
-          <dt>Delete your data</dt><dd>In the game: <em>Privacy &amp; data &rarr; Delete my data</em> (tap twice). Purchases stay with your Google account; <em>Restore purchases</em> brings them back.</dd>
-        </dl>
-        <p><a href="https://bilalsafdar4130.github.io/privacy-policies/place-it-right.html">Read the full Place It Right privacy policy</a></p>
-      </details>
-      <details class="policy" id="privacy-spark-logic">
-        <summary><span>SparkLogic</span><span class="pill warn">Ads &amp; analytics</span></summary>
-        <dl>
-          <dt>What it keeps</dt><dd>Progress and settings on your device.</dd>
-          <dt>Ads</dt><dd>Google AdMob, with Google's consent form in the EEA, UK and Switzerland. Change your choice in <em>Settings &rarr; About &amp; legal &rarr; Ads &rarr; Ad privacy settings</em>.</dd>
-          <dt>Analytics</dt><dd>Anonymous Firebase Analytics; switch it off in <em>Settings &rarr; About &amp; legal &rarr; Analytics</em>.</dd>
-          <dt>Purchases</dt><dd>Optional, through Google Play Billing (including <em>Ad-Free Forever</em>).</dd>
-          <dt>Delete your data</dt><dd><em>Settings &rarr; About &amp; legal &rarr; Privacy policy &rarr; Delete my data</em>.</dd>
-        </dl>
-        <p><a href="https://bilalsafdar4130.github.io/privacy-policies/spark-logic.html">Read the full SparkLogic privacy policy</a></p>
-      </details>
+    <section id="apps" aria-labelledby="apps-h">
+      <h2 id="apps-h">Apps in development</h2>
+      <p class="sub">Not every project is a game.</p>
+      <div class="apps">
+        <article class="panel"><p class="genre">Education <span class="status">In development</span></p><h3>BunyadIlm</h3><p>An offline-first Android guide to the education systems of 30 countries and the pathways for applying between them.</p><p class="links"><a href="https://bilalsafdar4130.github.io/privacy-policies/bunyadilm.html">Privacy policy</a></p></article>
+        <article class="panel"><p class="genre">Messaging <span class="status">In development</span></p><h3>ZB Chat</h3><p>A private, end-to-end encrypted messenger for exactly two people, working over the internet, local Wi-Fi, a hotspot or Bluetooth, with no central server on the message path.</p><p class="links"><a href="https://bilalsafdar4130.github.io/privacy-policies/zb-chat.html">Privacy policy</a></p></article>
       </div>
     </section>
 
+    <section id="studio" aria-labelledby="studio-h">
+      <h2 id="studio-h">How we build</h2>
+      <p class="sub">A one-person studio with its own tools, so every game can be small, fast and honest about data.</p>
+      <div class="tech">
+        <article class="panel"><h3>Godot 4.7 + GDScript</h3><p>Every game is built on one studio-wide Godot version (4.7.2), with GL Compatibility rendering so it runs on low-end phones (Android 7.0 and up).</p></article>
+        <article class="panel"><h3>C++ GDExtension</h3><p>B_RC: Vertex Racer is written in C++ on top of Godot, with unit-tested driving physics, AI rivals and a streamed coast road.</p></article>
+        <article class="panel"><h3>Mobile Services SDK</h3><p>Our own Godot add-on for Google Play Billing, AdMob, Firebase Analytics and Google's consent form, with the native code in our own repository and every feature off unless a game turns it on.</p></article>
+        <article class="panel"><h3>Arcade server</h3><p>One small server for all our online games: optional accounts, friends, invites, matchmaking and a relay for game data and voice. It never stores matches or voice.</p></article>
+        <article class="panel"><h3>Proven levels</h3><p>Puzzle levels are checked by solvers and automated play-throughs before release, so every level can be won.</p></article>
+        <article class="panel"><h3>Automated releases</h3><p>Each game builds a signed Android App Bundle in CI and can upload straight to Google Play testing tracks.</p></article>
+      </div>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacy-h">
+      <h2 id="privacy-h">Privacy, at a glance</h2>
+      <p class="sub">What each game does with ads, analytics, accounts and purchases. The full policy for each app is at <a href="https://bilalsafdar4130.github.io/privacy-policies/">bilalsafdar4130.github.io/privacy-policies</a>; if this summary and a full policy ever differ, the full policy applies.</p>
+      <div class="note">Purchases are always optional, one-time and paid through <strong>Google Play</strong>, under Google's terms: we never see your card or billing details, prices are shown by Google Play before you pay, there are no subscriptions and no loot boxes or paid random items, and refunds are handled by Google Play. Data request or question: <a href="mailto:bilalsafdar3014@gmail.com">bilalsafdar3014@gmail.com</a>.</div>
+      <div class="tablewrap" tabindex="0" role="region" aria-labelledby="privacy-h">
+        <table>
+          <caption>&ldquo;None&rdquo; means the game has no such feature: nothing is sent to us or to anyone else.</caption>
+          <thead><tr><th scope="col">Game</th><th scope="col">Ads</th><th scope="col">Analytics</th><th scope="col">Account</th><th scope="col">Purchases</th><th scope="col">Policy</th></tr></thead>
+          <tbody>
+            <tr id="privacy-spark-logic"><th scope="row">SparkLogic <span class="status live">On Google Play</span></th><td>AdMob, with consent in EEA/UK/CH</td><td>Firebase (can be switched off)</td><td>None</td><td>Optional (incl. Ad-Free Forever)</td><td><a href="https://bilalsafdar4130.github.io/privacy-policies/spark-logic.html">Read policy</a></td></tr>
+            <tr id="privacy-stickbot-brawl"><th scope="row">Stickbot Brawl</th><td>None</td><td>None</td><td>Optional, online only (13+)</td><td>Optional, one-time</td><td><a href="https://bilalsafdar4130.github.io/privacy-policies/stickbot-brawl.html">Read policy</a></td></tr>
+            <tr id="privacy-vertex-racer"><th scope="row">B_RC: Vertex Racer</th><td>Banner on menus (AdMob), with consent in EEA/UK/CH</td><td>Firebase, with consent in EEA/UK/CH</td><td>Optional, online only (13+)</td><td>Optional (incl. Remove ads)</td><td><a href="https://bilalsafdar4130.github.io/privacy-policies/vertex-racer.html">Read policy</a></td></tr>
+            <tr id="privacy-unjam-lot"><th scope="row">Unjam Lot</th><td>None</td><td>None</td><td>None</td><td>Optional tip only</td><td><a href="https://bilalsafdar4130.github.io/privacy-policies/unjam-lot.html">Read policy</a></td></tr>
+            <tr id="privacy-block-buster-match"><th scope="row">Block Buster Match</th><td>None</td><td>None</td><td>None</td><td>Optional tip only</td><td><a href="https://bilalsafdar4130.github.io/privacy-policies/block-buster-match.html">Read policy</a></td></tr>
+            <tr id="privacy-flag-triple-match"><th scope="row">Flag Triple Match</th><td>None</td><td>None</td><td>None</td><td>Optional tip only</td><td><a href="https://bilalsafdar4130.github.io/privacy-policies/flag-triple-match.html">Read policy</a></td></tr>
+            <tr id="privacy-cut-and-drop"><th scope="row">Cut &amp; Drop</th><td>None</td><td>None</td><td>None</td><td>Optional tip only</td><td><a href="https://bilalsafdar4130.github.io/privacy-policies/cut-and-drop.html">Read policy</a></td></tr>
+            <tr id="privacy-gate-and-go"><th scope="row">Gate &amp; Go</th><td>None</td><td>None</td><td>None</td><td>Optional, one-time</td><td><a href="https://bilalsafdar4130.github.io/privacy-policies/gate-and-go.html">Read policy</a></td></tr>
+            <tr id="privacy-studio-tycoon"><th scope="row">Studio Tycoon</th><td>None</td><td>None</td><td>None</td><td>Optional, one-time</td><td><a href="https://bilalsafdar4130.github.io/privacy-policies/studio-tycoon.html">Read policy</a></td></tr>
+            <tr id="privacy-cozy-rooms"><th scope="row">Cozy Rooms</th><td>None</td><td>None</td><td>None</td><td>Optional, one-time</td><td><a href="https://bilalsafdar4130.github.io/privacy-policies/cozy-rooms.html">Read policy</a></td></tr>
+            <tr id="privacy-tiny-canvas"><th scope="row">Tiny Canvas</th><td>None</td><td>None</td><td>None</td><td>Optional, one-time</td><td><a href="https://bilalsafdar4130.github.io/privacy-policies/tiny-canvas.html">Read policy</a></td></tr>
+            <tr id="privacy-last-outpost"><th scope="row">Last Outpost</th><td>None</td><td>None</td><td>None</td><td>Optional, one-time</td><td><a href="https://bilalsafdar4130.github.io/privacy-policies/last-outpost.html">Read policy</a></td></tr>
+            <tr id="privacy-place-it-right"><th scope="row">Place It Right</th><td>None</td><td>None</td><td>None</td><td>Optional, one-time</td><td><a href="https://bilalsafdar4130.github.io/privacy-policies/place-it-right.html">Read policy</a></td></tr>
+            <tr id="privacy-pitch-alchemy"><th scope="row">Pitch Alchemy</th><td>None</td><td>None</td><td>None</td><td>None</td><td><a href="https://bilalsafdar4130.github.io/privacy-policies/pitch-alchemy.html">Read policy</a></td></tr>
+            <tr id="privacy-echo-rush"><th scope="row">Midnight Mile: Lumen Bay</th><td>None</td><td>None</td><td>None</td><td>None</td><td><a href="https://bilalsafdar4130.github.io/privacy-policies/echo-rush.html">Read policy</a></td></tr>
+            <tr id="privacy-tempo-hare"><th scope="row">Animal Chaos: The Great Escape</th><td>None</td><td>None</td><td>None</td><td>None</td><td><a href="https://bilalsafdar4130.github.io/privacy-policies/tempo-hare.html">Read policy</a></td></tr>
+            <tr id="privacy-ricochet-sniper"><th scope="row">Sniper Mission</th><td>None</td><td>None</td><td>None</td><td>None</td><td><a href="https://bilalsafdar4130.github.io/privacy-policies/ricochet-sniper.html">Read policy</a></td></tr>
+            <tr id="privacy-ink-line"><th scope="row">Ink Line</th><td>None</td><td>None</td><td>None</td><td>None</td><td><a href="https://bilalsafdar4130.github.io/privacy-policies/ink-line.html">Read policy</a></td></tr>
+            <tr id="privacy-rain-haven"><th scope="row">Rain Haven</th><td>None</td><td>None</td><td>None</td><td>None</td><td><a href="https://bilalsafdar4130.github.io/privacy-policies/rain-haven.html">Read policy</a></td></tr>
+            <tr id="privacy-slice-empire"><th scope="row">Slice Empire</th><td>None</td><td>None</td><td>None</td><td>None</td><td><a href="https://bilalsafdar4130.github.io/privacy-policies/slice-empire.html">Read policy</a></td></tr>
+            <tr id="privacy-blaze-assembly"><th scope="row">Blaze Assembly</th><td>AdMob, with consent in EEA/UK/CH</td><td>Firebase, with consent in EEA/UK/CH</td><td>None</td><td>Optional (incl. Remove ads)</td><td><a href="https://bilalsafdar4130.github.io/privacy-policies/blaze-assembly.html">Read policy</a></td></tr>
+            <tr id="privacy-pipeline-pioneers"><th scope="row">NetOps Lab</th><td>AdMob, with consent in EEA/UK/CH</td><td>Firebase, with consent in EEA/UK/CH</td><td>None</td><td>Optional (incl. Remove ads)</td><td><a href="https://bilalsafdar4130.github.io/privacy-policies/pipeline-pioneers.html">Read policy</a></td></tr>
+            <tr><th scope="row">Glow Huddle</th><td>None</td><td>None</td><td>None</td><td>None</td><td>Before release</td></tr>
+            <tr><th scope="row">Handset Hustle</th><td>None</td><td>None</td><td>None</td><td>None</td><td>Before release</td></tr>
+            <tr><th scope="row">The Borrowed Footstep</th><td>None</td><td>None</td><td>None</td><td>None</td><td>Before release</td></tr>
+            <tr><th scope="row">Don't Touch My Shadow</th><td>None</td><td>None</td><td>None</td><td>None</td><td>Before release</td></tr>
+            <tr><th scope="row">Butter Side Up</th><td>None</td><td>None</td><td>None</td><td>None</td><td>Before release</td></tr>
+            <tr><th scope="row">Cart Corral</th><td>None</td><td>None</td><td>None</td><td>None</td><td>Before release</td></tr>
+            <tr><th scope="row">Duck Traffic Controller</th><td>None</td><td>None</td><td>None</td><td>None</td><td>Before release</td></tr>
+            <tr><th scope="row">One Trip Only</th><td>None</td><td>None</td><td>None</td><td>None</td><td>Before release</td></tr>
+            <tr><th scope="row">Please Don't Let Him Escape</th><td>None</td><td>None</td><td>None</td><td>None</td><td>Before release</td></tr>
+            <tr><th scope="row">Don't Wake the Soup</th><td>None</td><td>None</td><td>None</td><td>None</td><td>Before release</td></tr>
+            <tr><th scope="row">The Last Ice Cube</th><td>None</td><td>None</td><td>None</td><td>None</td><td>Before release</td></tr>
+            <tr><th scope="row">One Room, One Lie</th><td>None</td><td>None</td><td>None</td><td>None</td><td>Before release</td></tr>
+            <tr><th scope="row">The Pigeon Knows</th><td>None</td><td>None</td><td>None</td><td>None</td><td>Before release</td></tr>
+            <tr><th scope="row">Return My Face</th><td>None</td><td>None</td><td>None</td><td>None</td><td>Before release</td></tr>
+            <tr><th scope="row">The Tiny Ghost Has a Job</th><td>None</td><td>None</td><td>None</td><td>None</td><td>Before release</td></tr>
+            <tr><th scope="row">The Unpaid Ant</th><td>None</td><td>None</td><td>None</td><td>None</td><td>Before release</td></tr>
+            <tr><th scope="row">Wrong Vending Machine</th><td>None</td><td>None</td><td>None</td><td>None</td><td>Before release</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="law">
+        <article class="panel">
+          <h3>EEA, UK and Switzerland</h3>
+          <p>Our policies are written for the <strong>GDPR</strong>, the <strong>UK GDPR</strong> and the Swiss <strong>FADP</strong>. The data controller is Bilal Safdar, trading as Enigvra Studio.</p>
+          <p><strong>Consent first.</strong> In a game with ads or analytics, Google's consent form (a Google-certified consent platform under the IAB TCF) asks you before any ad or analytics data is collected, and you can change your choice at any time in the game's settings. Games with no ads and no analytics need no consent because they collect nothing.</p>
+          <p><strong>Your rights:</strong> access, rectification, erasure, restriction, objection, data portability, and withdrawing consent at any time. You may complain to your national data protection authority, the ICO in the UK or the FDPIC in Switzerland.</p>
+          <p><strong>Transfers:</strong> where Google or Cloudflare process data outside Europe, transfers rely on the EU&ndash;US Data Privacy Framework or the European Commission's Standard Contractual Clauses.</p>
+        </article>
+        <article class="panel">
+          <h3>United States</h3>
+          <p>Our policies include a notice for California (<strong>CCPA as amended by the CPRA</strong>) and the other US states with comprehensive privacy laws.</p>
+          <p><strong>We do not sell personal information for money.</strong> In a game with personalised ads, sharing for cross-context advertising can be switched off through the game's ad privacy settings. Games with no ads share nothing.</p>
+          <p><strong>Your rights:</strong> to know, access, correct and delete, to opt out of sale or sharing, and not to be treated differently for using any of them. We answer within 45 days and never ask for a password.</p>
+          <p><strong>Children (COPPA):</strong> we do not knowingly collect personal information from children under 13. Online accounts and the games with ads or analytics are for players aged 13 and over; the games with no ads and no data collect nothing from anyone.</p>
+        </article>
+        <article class="panel">
+          <h3>Your data, your control</h3>
+          <p><strong>On your phone:</strong> every game has a <em>Delete my data</em> button in its privacy settings that erases what it keeps, on the spot. Uninstalling removes it too.</p>
+          <p><strong>Online accounts:</strong> delete in the game's online screen; erased immediately, and from backups within 30 days. Server logs hold no name, player id or IP address and are kept for 7 days.</p>
+          <p><strong>Permissions:</strong> our games ask for no location, camera, contacts or files. The microphone is used only by online voice chat, only while you switch it on.</p>
+          <p><strong>Requests by email</strong> are answered within 30 days.</p>
+        </article>
+        <article class="panel">
+          <h3>This website</h3>
+          <p>This site sets <strong>no cookies</strong>, runs <strong>no analytics or trackers</strong>, and loads no fonts or scripts from other sites, so no cookie banner is needed. It is hosted by GitHub Pages, which may log visitors' IP addresses for security under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
+          <p>Links to Google Play take you to Google's site, under Google's own privacy policy.</p>
+        </article>
+      </div>
+    </section>
+    </main>
+
     <footer id="contact">
-      <p>Developed by Enigvra Studio. Enigvra Studio is the trading name of Bilal Safdar.</p>
-      <p>Contact: <a href="mailto:bilalsafdar3014@gmail.com">bilalsafdar3014@gmail.com</a> &middot; <a href="https://bilalsafdar4130.github.io/privacy-policies/">All privacy policies</a></p>
-      <p>&copy; 2026 Bilal Safdar, trading as Enigvra Studio. All rights reserved. SparkLogic, Gate &amp; Go, Studio Tycoon, Cozy Rooms, Tiny Canvas, Last Outpost, Stickbot Brawl, Cut &amp; Drop, Unjam Lot, Place It Right, their icons and the Enigvra Studio name and logo are trademarks and works of Bilal Safdar. Google Play is a trademark of Google LLC.</p>
+      <p><strong>Enigvra Studio</strong> is the trading name of Bilal Safdar, the developer and publisher of the games and apps on this page.</p>
+      <p>Contact and data requests: <a href="mailto:bilalsafdar3014@gmail.com">bilalsafdar3014@gmail.com</a> &middot; <a href="https://bilalsafdar4130.github.io/privacy-policies/">All privacy policies</a> &middot; <a href="sparklogic/">SparkLogic</a></p>
+      <p>&copy; 2026 Bilal Safdar, trading as Enigvra Studio. All rights reserved. The game and app names on this page, their icons, and the Enigvra Studio name and logo are trademarks and works of Bilal Safdar. Google Play and the Google Play logo are trademarks of Google LLC. Games marked &ldquo;In development&rdquo; are not yet released; features and content may change before release.</p>
     </footer>
   </div>
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('.filters button');
+      var cards = document.querySelectorAll('#gamelist .game');
+      var count = document.getElementById('count');
+      function apply(f) {
+        var n = 0;
+        cards.forEach(function (c) {
+          var show = f === 'all' || (' ' + c.getAttribute('data-f') + ' ').indexOf(' ' + f + ' ') !== -1;
+          c.hidden = !show; if (show) n++;
+        });
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === f)); });
+        count.textContent = f === 'all' ? 'Showing all ' + n + ' games.' : 'Showing ' + n + ' of ' + cards.length + ' games.';
+      }
+      buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.getAttribute('data-filter')); }); });
+    })();
+  </script>
 </body>
 </html>
