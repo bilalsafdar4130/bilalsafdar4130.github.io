@@ -175,7 +175,7 @@ GAMES = [
      "plain", None),
 ]
 
-# each game's own art direction (see ART_DIRECTION.md in its repo): keyed by icon file name
+# each game's own art direction (see docs/ART_STYLE.md in its repo): keyed by icon file name
 LOOK = {
     "stickbot-brawl": ('Comic-book print', ['#E63946', '#1D3557', '#F1FAEE', '#FFD60A', '#111111']),
     "vertex-racer": ('Art Deco travel poster', ['#1F6F78', '#E9D8A6', '#CA6702', '#001219', '#AE2012']),
