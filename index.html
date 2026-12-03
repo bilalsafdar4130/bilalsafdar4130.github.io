@@ -84,6 +84,9 @@
     .filters button { font: inherit; font-size: .9rem; font-weight: 600; border: 1px solid var(--rule); background: var(--card);
       color: var(--fg); border-radius: 999px; padding: 6px 14px; cursor: pointer; min-height: 40px; }
     .filters button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .look { display: flex; align-items: center; gap: 8px; margin: 2px 0 6px; font-size: .85rem; color: var(--dim); }
+    .look .sw { display: inline-flex; border-radius: 4px; overflow: hidden; border: 1px solid var(--rule); flex: none; }
+    .look .sw i { width: 12px; height: 12px; display: block; }
     .count { color: var(--dim); font-size: .9rem; margin: -8px 0 16px; }
     .games { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px;
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
@@ -216,6 +219,7 @@
           <p class="genre">Fighting · Online <span class="status">In development</span></p>
           <h3>Stickbot Brawl</h3>
           <p class="tag">Beat every robot, then beat your friends.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#E63946"></i><i style="background:#1D3557"></i><i style="background:#F1FAEE"></i><i style="background:#FFD60A"></i><i style="background:#111111"></i></span>Look: Comic-book print</p>
           <p class="line">Landscape 2.5D robot fights across two arenas. Play the robots offline, battle on the same Wi-Fi with LAN Battle, or go online: quick match, friends, invites, clubs and push-to-talk voice in the lobby and fight.</p>
           <ul class="chips"><li class="net">Online &amp; LAN matches</li><li class="net">Optional account (13+)</li><li class="ok">No ads</li><li>Optional purchases</li></ul>
           <p class="links"><a href="#privacy-stickbot-brawl">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/stickbot-brawl.html">Full policy</a></p>
@@ -227,6 +231,7 @@
           <p class="genre">Racing · Online <span class="status">In development</span></p>
           <h3>B_RC: Vertex Racer</h3>
           <p class="tag">Gas and brake. The road does the rest.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#1F6F78"></i><i style="background:#E9D8A6"></i><i style="background:#CA6702"></i><i style="background:#001219"></i><i style="background:#AE2012"></i></span>Look: Art Deco travel poster</p>
           <p class="line">A throttle-only racer down hand-painted 1930s coast roads over the sea, written in C++ on Godot. Ten cars, five routes, races against AI, and 1v1 online races with friends (Sign in with Google or a name and password).</p>
           <ul class="chips"><li class="net">Online 1v1 races</li><li class="net">Optional account (13+)</li><li class="warn">Banner ads on menus</li><li class="warn">Analytics, with consent</li></ul>
           <p class="links"><a href="#privacy-vertex-racer">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/vertex-racer.html">Full policy</a></p>
@@ -238,6 +243,7 @@
           <p class="genre">Puzzle <span class="status">In development</span></p>
           <h3>Unjam Lot</h3>
           <p class="tag">Clear the jam, one car at a time.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#F2E8CF"></i><i style="background:#D62828"></i><i style="background:#003049"></i><i style="background:#FCBF49"></i><i style="background:#2B2D42"></i></span>Look: Bauhaus geometry</p>
           <p class="line">A flat, minimal parking-lot puzzle with light and dark looks, every level open from the start, unlimited undo and free hints.</p>
           <ul class="chips"><li class="ok">No ads, ever</li><li class="ok">No data collected</li><li>Works offline</li><li>Optional tip</li></ul>
           <p class="links"><a href="#privacy-unjam-lot">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/unjam-lot.html">Full policy</a></p>
@@ -249,6 +255,7 @@
           <p class="genre">Puzzle <span class="status">In development</span></p>
           <h3>Block Buster Match</h3>
           <p class="tag">Place, clear, burst.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#FF6B9A"></i><i style="background:#3EC1D3"></i><i style="background:#FFE156"></i><i style="background:#B8A9FA"></i><i style="background:#222222"></i></span>Look: 1980s Memphis design</p>
           <p class="line">A block puzzle whose board grows from 8&times;8 to 12&times;12 over 100 levels, then turns into 60 hex levels and endless play. Every hand is proven to fit. The app does not even ask for internet access.</p>
           <ul class="chips"><li class="ok">No ads, ever</li><li class="ok">No data collected</li><li>Works offline</li><li>Optional tip</li></ul>
           <p class="links"><a href="#privacy-block-buster-match">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/block-buster-match.html">Full policy</a></p>
@@ -260,6 +267,7 @@
           <p class="genre">Puzzle <span class="status">In development</span></p>
           <h3>Flag Triple Match</h3>
           <p class="tag">Match three flags, fill your Flag Book.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#EFE4CC"></i><i style="background:#B23A48"></i><i style="background:#2E4057"></i><i style="background:#E0A458"></i><i style="background:#5C5552"></i></span>Look: Vintage postage stamps</p>
           <p class="line">A calm 3D flag-matching puzzle in night and day themes. Shake, Undo and Magnet are free and unlimited, every level is open, and Endless starts when you clear them all.</p>
           <ul class="chips"><li class="ok">No ads, ever</li><li class="ok">No data collected</li><li>Works offline</li><li>Optional tip</li></ul>
           <p class="links"><a href="#privacy-flag-triple-match">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/flag-triple-match.html">Full policy</a></p>
@@ -271,61 +279,67 @@
           <p class="genre">Puzzle <span class="status">In development</span></p>
           <h3>Cut &amp; Drop</h3>
           <p class="tag">Cut the rope, drop the ball.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#2D6A4F"></i><i style="background:#D4A373"></i><i style="background:#E63946"></i><i style="background:#FAEDCD"></i><i style="background:#95D5B2"></i></span>Look: Layered paper-cut</p>
           <p class="line">1,200 hard rope-cutting physics levels, each proven winnable with three stars by a solver. Instant restart, no timer.</p>
           <ul class="chips"><li class="ok">No ads, ever</li><li class="ok">No data collected</li><li>Works offline</li><li>Optional tip</li></ul>
           <p class="links"><a href="#privacy-cut-and-drop">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/cut-and-drop.html">Full policy</a></p>
         </div>
       </li>
       <li class="game" id="gate-and-go" data-f="sim nodata">
-        <img class="icon" src="assets/games/gate-and-go.png" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <img class="icon" src="assets/games/gate-and-go.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
         <div class="body">
           <p class="genre">Tycoon <span class="status">In development</span></p>
           <h3>Gate &amp; Go</h3>
           <p class="tag">Build your airport. Guide every plane.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#2A9D8F"></i><i style="background:#F4A261"></i><i style="background:#FAF3DD"></i><i style="background:#264653"></i><i style="background:#E76F51"></i></span>Look: Jet-age airline poster</p>
           <p class="line">An airport tycoon where you also run the apron: draw a taxi route for every plane, sign eight airlines, grow three airports, plus 30 Challenge shifts and Survival.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li><li>Optional purchases</li></ul>
           <p class="links"><a href="#privacy-gate-and-go">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/gate-and-go.html">Full policy</a></p>
         </div>
       </li>
       <li class="game" id="studio-tycoon" data-f="sim nodata">
-        <img class="icon" src="assets/games/studio-tycoon.png" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <img class="icon" src="assets/games/studio-tycoon.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
         <div class="body">
           <p class="genre">Tycoon <span class="status">In development</span></p>
           <h3>Studio Tycoon</h3>
           <p class="tag">From a 1984 bedroom to a city tower.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#008080"></i><i style="background:#C0C0C0"></i><i style="background:#000080"></i><i style="background:#FFFFFF"></i><i style="background:#D7263D"></i></span>Look: 1990s desktop software</p>
           <p class="line">Run a software company in a live low-poly 3D office: take client jobs, ship, maintain what you built for a monthly fee, and beat four rival studios.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li><li>Optional purchases</li></ul>
           <p class="links"><a href="#privacy-studio-tycoon">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/studio-tycoon.html">Full policy</a></p>
         </div>
       </li>
       <li class="game" id="cozy-rooms" data-f="relax nodata">
-        <img class="icon" src="assets/games/cozy-rooms.png" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <img class="icon" src="assets/games/cozy-rooms.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
         <div class="body">
           <p class="genre">Design <span class="status">In development</span></p>
           <h3>Cozy Rooms</h3>
           <p class="tag">Design cozy homes for your clients.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#A3B18A"></i><i style="background:#E07A5F"></i><i style="background:#F2CC8F"></i><i style="background:#F4F1DE"></i><i style="background:#3D405B"></i></span>Look: Warm gouache illustration</p>
           <p class="line">An isometric decorating game: declutter, unbox, place 84 original pieces and reveal the makeover. 18 Career clients, Endless and a daily brief. No timers, no judgement.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li><li>Optional purchases</li></ul>
           <p class="links"><a href="#privacy-cozy-rooms">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/cozy-rooms.html">Full policy</a></p>
         </div>
       </li>
       <li class="game" id="tiny-canvas" data-f="relax nodata">
-        <img class="icon" src="assets/games/tiny-canvas.png" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <img class="icon" src="assets/games/tiny-canvas.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
         <div class="body">
           <p class="genre">Creative <span class="status">In development</span></p>
           <h3>Tiny Canvas</h3>
           <p class="tag">Colour by number, join the stars, free draw.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#EDE0D4"></i><i style="background:#C9184A"></i><i style="background:#3A86FF"></i><i style="background:#FFBE0B"></i><i style="background:#9C6644"></i></span>Look: Cross-stitch embroidery</p>
           <p class="line">1,044 pixel pictures in 33 packs, 1,153 Star Weave puzzles, a daily picture and a free-draw canvas.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li><li>Optional purchases</li></ul>
           <p class="links"><a href="#privacy-tiny-canvas">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/tiny-canvas.html">Full policy</a></p>
         </div>
       </li>
       <li class="game" id="last-outpost" data-f="action nodata">
-        <img class="icon" src="assets/games/last-outpost.png" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <img class="icon" src="assets/games/last-outpost.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
         <div class="body">
           <p class="genre">Action · Strategy <span class="status">In development</span></p>
           <h3>Last Outpost</h3>
           <p class="tag">Hold the line.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#606C38"></i><i style="background:#DDA15E"></i><i style="background:#BC6C25"></i><i style="background:#283618"></i><i style="background:#FEFAE0"></i></span>Look: Military stencil print</p>
           <p class="line">Soldier defence across 120 missions with turrets and traps, plus Conquest: a tower war on low-poly islands.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li><li>Optional purchases</li></ul>
           <p class="links"><a href="#privacy-last-outpost">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/last-outpost.html">Full policy</a></p>
@@ -337,6 +351,7 @@
           <p class="genre">Puzzle <span class="status">In development</span></p>
           <h3>Place It Right</h3>
           <p class="tag">Every piece has its place.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#F5F0E6"></i><i style="background:#C8553D"></i><i style="background:#28666E"></i><i style="background:#F2A541"></i><i style="background:#3A3A3A"></i></span>Look: Mosaic and terrazzo</p>
           <p class="line">Drag coloured pieces onto their outlines, earn mosaic tiles in daily quests and unlock new boards. Free, unlimited hints.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li><li>Optional purchases</li></ul>
           <p class="links"><a href="#privacy-place-it-right">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/place-it-right.html">Full policy</a></p>
@@ -348,6 +363,7 @@
           <p class="genre">Sports <span class="status">In development</span></p>
           <h3>Pitch Alchemy</h3>
           <p class="tag">Your player. Your team. Every match.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#C6FF00"></i><i style="background:#0B1F14"></i><i style="background:#F8F9FA"></i><i style="background:#1B4332"></i><i style="background:#FF5400"></i></span>Look: Floodlight screen print</p>
           <p class="line">5-a-side cage football: create one player and grow them through an offline AI league under the floodlights.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
           <p class="links"><a href="#privacy-pitch-alchemy">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/pitch-alchemy.html">Full policy</a></p>
@@ -359,6 +375,7 @@
           <p class="genre">Puzzle · Driving <span class="status">In development</span></p>
           <h3>Midnight Mile: Lumen Bay</h3>
           <p class="tag">Every drive you finish drives again.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#0B132B"></i><i style="background:#1C2541"></i><i style="background:#FFB703"></i><i style="background:#E63946"></i><i style="background:#CDE7F0"></i></span>Look: Night-photo vector</p>
           <p class="line">A time-based traffic puzzle in a coastal town at night: each finished drive comes back as a moving car while you drive the next one, all on one shared clock.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
           <p class="links"><a href="#privacy-echo-rush">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/echo-rush.html">Full policy</a></p>
@@ -370,6 +387,7 @@
           <p class="genre">Stealth · Action <span class="status">In development</span></p>
           <h3>Animal Chaos: The Great Escape</h3>
           <p class="tag">Lead the zoo out.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#8AB17D"></i><i style="background:#F4A259"></i><i style="background:#5B5F97"></i><i style="background:#FFF8E7"></i><i style="background:#2B59C3"></i></span>Look: Crayon picture book</p>
           <p class="line">Lead a parade of zoo animals past the keepers' vision cones, free caged friends with their own powers, and cause as much chaos as you can.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
           <p class="links"><a href="#privacy-tempo-hare">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/tempo-hare.html">Full policy</a></p>
@@ -381,6 +399,7 @@
           <p class="genre">Action <span class="status">In development</span></p>
           <h3>Sniper Mission</h3>
           <p class="tag">Shoot. Survive. Win.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#F77F00"></i><i style="background:#111111"></i><i style="background:#FCEFD4"></i><i style="background:#D62828"></i><i style="background:#6C757D"></i></span>Look: 1960s spy-title cut paper</p>
           <p class="line">Rooftop sniper missions in a golden-hour city: pick out the gangsters, protect the hostages, and earn gear and reticle colours.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
           <p class="links"><a href="#privacy-ricochet-sniper">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/ricochet-sniper.html">Full policy</a></p>
@@ -392,6 +411,7 @@
           <p class="genre">Puzzle · Physics <span class="status">In development</span></p>
           <h3>Ink Line</h3>
           <p class="tag">Draw it. Drop it. Solve it.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#F4EFE6"></i><i style="background:#1A1A1A"></i><i style="background:#C1121F"></i><i style="background:#8D8D8D"></i><i style="background:#6A994E"></i></span>Look: Sumi-e ink brush on rice paper</p>
           <p class="line">Draw a line and it becomes a real physics object: guide the ball to the cup past spikes and crates. Every level ships with a proven solution.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
           <p class="links"><a href="#privacy-ink-line">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/ink-line.html">Full policy</a></p>
@@ -403,6 +423,7 @@
           <p class="genre">Relax · Sleep <span class="status">In development</span></p>
           <h3>Rain Haven</h3>
           <p class="tag">Sounds for relaxing and sleeping.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#577590"></i><i style="background:#4D908E"></i><i style="background:#F9F7F3"></i><i style="background:#F9C74F"></i><i style="background:#6D597A"></i></span>Look: Wet-on-wet watercolour</p>
           <p class="line">Seven sections of mixable sounds (rain, nature and more), each with its own sliders and painted wallpapers, that keep playing with the screen off.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
           <p class="links"><a href="#privacy-rain-haven">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/rain-haven.html">Full policy</a></p>
@@ -414,6 +435,7 @@
           <p class="genre">Idle tycoon <span class="status">In development</span></p>
           <h3>Slice Empire</h3>
           <p class="tag">From one oven to a pizza empire.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#C1121F"></i><i style="background:#FDF0D5"></i><i style="background:#386641"></i><i style="background:#E09F3E"></i><i style="background:#2B2118"></i></span>Look: 1950s pizzeria enamel sign</p>
           <p class="line">Carry pizzas from the oven to the counter, buy upgrades and cooks, and open branches for a permanent bonus.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
           <p class="links"><a href="#privacy-slice-empire">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/slice-empire.html">Full policy</a></p>
@@ -425,6 +447,7 @@
           <p class="genre">Idle · Arcade <span class="status">In development</span></p>
           <h3>Blaze Assembly</h3>
           <p class="tag">Idle sparkler art.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#3C096C"></i><i style="background:#FF9E00"></i><i style="background:#FFD60A"></i><i style="background:#FF5400"></i><i style="background:#10002B"></i></span>Look: Dusk light painting</p>
           <p class="line">The Glow Crew plants sparklers along a glowing outline; at sunset you light the fuse and the shape burns into a light-painting you keep.</p>
           <ul class="chips"><li class="warn">Ads</li><li class="warn">Analytics</li><li>Consent form in EEA/UK/CH</li><li>Optional purchases</li></ul>
           <p class="links"><a href="#privacy-blaze-assembly">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/blaze-assembly.html">Full policy</a></p>
@@ -436,6 +459,7 @@
           <p class="genre">Simulation · Learning <span class="status">In development</span></p>
           <h3>NetOps Lab</h3>
           <p class="tag">Be the network engineer.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#1B4F8A"></i><i style="background:#2C6FB3"></i><i style="background:#F1F5F9"></i><i style="background:#FF7F11"></i><i style="background:#7BD389"></i></span>Look: Cyanotype blueprint</p>
           <p class="line">Fix office network tickets on a live topology with real Cisco IOS and Linux commands. CCNA practice that is fun to play.</p>
           <ul class="chips"><li class="warn">Ads</li><li class="warn">Analytics</li><li>Consent form in EEA/UK/CH</li><li>Optional purchases</li></ul>
           <p class="links"><a href="#privacy-pipeline-pioneers">Privacy summary</a> <a href="https://bilalsafdar4130.github.io/privacy-policies/pipeline-pioneers.html">Full policy</a></p>
@@ -447,6 +471,7 @@
           <p class="genre">Action · Survival <span class="status">In development</span></p>
           <h3>Glow Huddle</h3>
           <p class="tag">Keep the lantern lit.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#344E41"></i><i style="background:#FFB703"></i><i style="background:#3A0CA3"></i><i style="background:#F1E3D3"></i><i style="background:#F72585"></i></span>Look: Felt puppet diorama</p>
           <p class="line">Cute-horror 3D cave survival: tap the monsters creeping into the lantern light, buy guns and upgrades between nights. Story, Endless and Extreme.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
           <p class="links"><span class="soon">Privacy policy published before release</span></p>
@@ -458,6 +483,7 @@
           <p class="genre">Tycoon <span class="status">In development</span></p>
           <h3>Handset Hustle</h3>
           <p class="tag">Run a phone company from the year 2000.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#4CC9F0"></i><i style="background:#B5E48C"></i><i style="background:#D9D9D9"></i><i style="background:#7209B7"></i><i style="background:#101820"></i></span>Look: Y2K translucent plastic</p>
           <p class="line">Research six component lines, design phones, upgrade your factory and stores, and out-sell three AI rivals as the market's taste shifts.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
           <p class="links"><span class="soon">Privacy policy published before release</span></p>
@@ -469,6 +495,7 @@
           <p class="genre">Puzzle-platformer <span class="status">In development</span></p>
           <h3>The Borrowed Footstep</h3>
           <p class="tag">Your echo knows the way.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#FF48B0"></i><i style="background:#00A6A6"></i><i style="background:#F5F1E8"></i><i style="background:#3D3D6B"></i><i style="background:#1E1E2E"></i></span>Look: Two-colour risograph</p>
           <p class="line">A time-loop platformer: every move is recorded and replayed by your echo. Use it to hold plates and open doors. 20 levels in two chapters.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
           <p class="links"><span class="soon">Privacy policy published before release</span></p>
@@ -480,6 +507,7 @@
           <p class="genre">Puzzle-platformer <span class="status">In development</span></p>
           <h3>Don't Touch My Shadow</h3>
           <p class="tag">Your shadow has other plans.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#F6BD60"></i><i style="background:#F7EDE2"></i><i style="background:#22223B"></i><i style="background:#84A59D"></i><i style="background:#F28482"></i></span>Look: Shadow-puppet theatre</p>
           <p class="line">Your shadow always falls opposite the light. Walk, climb and swap lamps to park it in the glowing frame. 30 handcrafted levels in three places.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
           <p class="links"><span class="soon">Privacy policy published before release</span></p>
@@ -491,6 +519,7 @@
           <p class="genre">Physics arcade <span class="status">In development</span></p>
           <h3>Butter Side Up</h3>
           <p class="tag">Land it butter side up.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#A8DADC"></i><i style="background:#FFE66D"></i><i style="background:#EF476F"></i><i style="background:#D4A373"></i><i style="background:#457B9D"></i></span>Look: 1950s kitchen advert</p>
           <p class="line">A 3D kitchen physics game: launch toast from a giant toaster, spin it in flight and land it on the plate. 20 levels in four chapters.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
           <p class="links"><span class="soon">Privacy policy published before release</span></p>
@@ -502,6 +531,7 @@
           <p class="genre">Puzzle · 3D <span class="status">In development</span></p>
           <h3>Cart Corral</h3>
           <p class="tag">Every cart in its bay.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#2A9D8F"></i><i style="background:#F77F00"></i><i style="background:#F1FAEE"></i><i style="background:#3D405B"></i><i style="background:#FFD166"></i></span>Look: Claymation</p>
           <p class="line">A precision-parking puzzle: push heavy, wayward shopping carts into the right bays of the shelter. 20 lots in four worlds.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
           <p class="links"><span class="soon">Privacy policy published before release</span></p>
@@ -513,6 +543,7 @@
           <p class="genre">Puzzle · 3D <span class="status">In development</span></p>
           <h3>Duck Traffic Controller</h3>
           <p class="tag">Turn the taps, steer the ducks.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#1D3557"></i><i style="background:#F1FAEE"></i><i style="background:#FFC300"></i><i style="background:#B5651D"></i><i style="background:#A8DADC"></i></span>Look: Woodblock print</p>
           <p class="line">Rubber ducks in a bathtub must reach their own coloured gates. You never touch them: you turn taps that make the currents.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
           <p class="links"><span class="soon">Privacy policy published before release</span></p>
@@ -524,6 +555,7 @@
           <p class="genre">Puzzle · 3D <span class="status">In development</span></p>
           <h3>One Trip Only</h3>
           <p class="tag">Everything in the lift. One trip.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#FFFFFF"></i><i style="background:#1B1B1B"></i><i style="background:#FB8500"></i><i style="background:#ADB5BD"></i><i style="background:#E9D8A6"></i></span>Look: Instruction-manual line art</p>
           <p class="line">A moving-day packing puzzle: fit absurd household objects into a small lift in a single trip. Planning, not reflexes.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
           <p class="links"><span class="soon">Privacy policy published before release</span></p>
@@ -535,6 +567,7 @@
           <p class="genre">Planning puzzle <span class="status">In development</span></p>
           <h3>Please Don't Let Him Escape</h3>
           <p class="tag">Keep him in the jar.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#A9DEF9"></i><i style="background:#80ED99"></i><i style="background:#FFD166"></i><i style="background:#6A4C93"></i><i style="background:#FFFFFF"></i></span>Look: Die-cut vinyl sticker</p>
           <p class="line">Place blocks, planks, springs and cheese inside a glass jar, press Start, and keep the little creature in until time runs out. 30 jars.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
           <p class="links"><span class="soon">Privacy policy published before release</span></p>
@@ -546,6 +579,7 @@
           <p class="genre">Timing puzzle <span class="status">In development</span></p>
           <h3>Don't Wake the Soup</h3>
           <p class="tag">Shh. The soup is sleeping.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#E76F51"></i><i style="background:#FFF3E0"></i><i style="background:#2A9D8F"></i><i style="background:#264653"></i><i style="background:#E9EDF0"></i></span>Look: Felt appliqué patch</p>
           <p class="line">Add the recipe to a sleeping soup without waking it: lower each ingredient gently and work with its sleep rhythm. 20 recipes.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
           <p class="links"><span class="soon">Privacy policy published before release</span></p>
@@ -557,6 +591,7 @@
           <p class="genre">Survival puzzle <span class="status">In development</span></p>
           <h3>The Last Ice Cube</h3>
           <p class="tag">Reach the fridge before you melt.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#48CAE4"></i><i style="background:#D00000"></i><i style="background:#FFF8E8"></i><i style="background:#03045E"></i><i style="background:#90E0EF"></i></span>Look: Two-colour linocut</p>
           <p class="line">Every tile melts you a little. Plan your route across 20 miniature kitchens past stoves, puddles and fans.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
           <p class="links"><span class="soon">Privacy policy published before release</span></p>
@@ -568,6 +603,7 @@
           <p class="genre">Observation mystery <span class="status">In development</span></p>
           <h3>One Room, One Lie</h3>
           <p class="tag">One thing here cannot be.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#E5989B"></i><i style="background:#B5CDA3"></i><i style="background:#E9C46A"></i><i style="background:#FAF3EB"></i><i style="background:#3D3D3D"></i></span>Look: Symmetrical pastel diorama</p>
           <p class="line">Every room hides exactly one impossible detail: a shadow toward the light, a clock with 13 hours. Find it.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
           <p class="links"><span class="soon">Privacy policy published before release</span></p>
@@ -579,6 +615,7 @@
           <p class="genre">Observation mystery <span class="status">In development</span></p>
           <h3>The Pigeon Knows</h3>
           <p class="tag">Watch the pigeon. Catch the thief.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#141414"></i><i style="background:#9E9E9E"></i><i style="background:#F2F2F2"></i><i style="background:#D62828"></i><i style="background:#E9C46A"></i></span>Look: Film-noir ink wash</p>
           <p class="line">Memorise the room, watch the pigeon, then work out what it stole or hid. Every real thief has a tell.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
           <p class="links"><span class="soon">Privacy policy published before release</span></p>
@@ -590,6 +627,7 @@
           <p class="genre">Funny puzzle <span class="status">In development</span></p>
           <h3>Return My Face</h3>
           <p class="tag">Put the right face on.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#EDEDE9"></i><i style="background:#FF006E"></i><i style="background:#00B4D8"></i><i style="background:#F1DCA7"></i><i style="background:#1D1D1D"></i></span>Look: Cut-paper collage</p>
           <p class="line">Build the right expression for each little situation from eyes, brows, noses and mouths, and enjoy the reaction when you get it wrong.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
           <p class="links"><span class="soon">Privacy policy published before release</span></p>
@@ -601,6 +639,7 @@
           <p class="genre">Stealth comedy <span class="status">In development</span></p>
           <h3>The Tiny Ghost Has a Job</h3>
           <p class="tag">Deliver the papers. Don't get noticed.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#FBFBF8"></i><i style="background:#1D4ED8"></i><i style="background:#FFE600"></i><i style="background:#E5383B"></i><i style="background:#6C757D"></i></span>Look: Ballpoint office doodle</p>
           <p class="line">A tiny office ghost carries documents to the gold desk and escapes by the vent, out of sight of the humans. 20 missions.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
           <p class="links"><span class="soon">Privacy policy published before release</span></p>
@@ -612,6 +651,7 @@
           <p class="genre">Physics puzzle <span class="status">In development</span></p>
           <h3>The Unpaid Ant</h3>
           <p class="tag">Small ant. Big deliveries.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#F4E9D8"></i><i style="background:#704214"></i><i style="background:#6B8E23"></i><i style="background:#FFFFFF"></i><i style="background:#9B2226"></i></span>Look: Field-guide engraving</p>
           <p class="line">Push, pull and carry crumbs, seeds and sugar cubes through a giant human world. Heavier loads slow you down. 10 missions.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
           <p class="links"><span class="soon">Privacy policy published before release</span></p>
@@ -623,6 +663,7 @@
           <p class="genre">Combination puzzle <span class="status">In development</span></p>
           <h3>Wrong Vending Machine</h3>
           <p class="tag">Two things in. Something odd out.</p>
+          <p class="look"><span class="sw" aria-hidden="true"><i style="background:#9BE7C4"></i><i style="background:#E63946"></i><i style="background:#FFF1D6"></i><i style="background:#A0522D"></i><i style="background:#1D3557"></i></span>Look: Vintage tin-toy lithograph</p>
           <p class="line">Combine two objects in a strange vending machine to make what the customer ordered. Twelve hand-drawn orders.</p>
           <ul class="chips"><li class="ok">No ads</li><li class="ok">No data collected</li><li>Works offline</li></ul>
           <p class="links"><span class="soon">Privacy policy published before release</span></p>
@@ -649,6 +690,7 @@
         <article class="panel"><h3>C++ GDExtension</h3><p>B_RC: Vertex Racer is written in C++ on top of Godot, with unit-tested driving physics, AI rivals and a streamed coast road.</p></article>
         <article class="panel"><h3>Mobile Services SDK</h3><p>Our own Godot add-on for Google Play Billing, AdMob, Firebase Analytics and Google's consent form, with the native code in our own repository and every feature off unless a game turns it on.</p></article>
         <article class="panel"><h3>Arcade server</h3><p>One small server for all our online games: optional accounts, friends, invites, matchmaking and a relay for game data and voice. It never stores matches or voice.</p></article>
+        <article class="panel"><h3>Own look per game</h3><p>Every game has its own art direction: one medium (paper-cut, risograph, linocut, woodblock, watercolour and more), one five-colour palette and one shape language, shown on each card. No shared house style.</p></article>
         <article class="panel"><h3>Proven levels</h3><p>Puzzle levels are checked by solvers and automated play-throughs before release, so every level can be won.</p></article>
         <article class="panel"><h3>Automated releases</h3><p>Each game builds a signed Android App Bundle in CI and can upload straight to Google Play testing tracks.</p></article>
       </div>

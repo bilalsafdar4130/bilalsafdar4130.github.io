@@ -45,23 +45,23 @@ GAMES = [
      "Cut the rope, drop the ball.",
      "1,200 hard rope-cutting physics levels, each proven winnable with three stars by a solver. Instant restart, no timer.",
      "zero", "cut-and-drop"),
-    ("gate-and-go", "gate-and-go.png", "Gate &amp; Go", "Tycoon", "sim",
+    ("gate-and-go", "gate-and-go.webp", "Gate &amp; Go", "Tycoon", "sim",
      "Build your airport. Guide every plane.",
      "An airport tycoon where you also run the apron: draw a taxi route for every plane, sign eight airlines, grow three airports, plus 30 Challenge shifts and Survival.",
      "iap", "gate-and-go"),
-    ("studio-tycoon", "studio-tycoon.png", "Studio Tycoon", "Tycoon", "sim",
+    ("studio-tycoon", "studio-tycoon.webp", "Studio Tycoon", "Tycoon", "sim",
      "From a 1984 bedroom to a city tower.",
      "Run a software company in a live low-poly 3D office: take client jobs, ship, maintain what you built for a monthly fee, and beat four rival studios.",
      "iap", "studio-tycoon"),
-    ("cozy-rooms", "cozy-rooms.png", "Cozy Rooms", "Design", "relax",
+    ("cozy-rooms", "cozy-rooms.webp", "Cozy Rooms", "Design", "relax",
      "Design cozy homes for your clients.",
      "An isometric decorating game: declutter, unbox, place 84 original pieces and reveal the makeover. 18 Career clients, Endless and a daily brief. No timers, no judgement.",
      "iap", "cozy-rooms"),
-    ("tiny-canvas", "tiny-canvas.png", "Tiny Canvas", "Creative", "relax",
+    ("tiny-canvas", "tiny-canvas.webp", "Tiny Canvas", "Creative", "relax",
      "Colour by number, join the stars, free draw.",
      "1,044 pixel pictures in 33 packs, 1,153 Star Weave puzzles, a daily picture and a free-draw canvas.",
      "iap", "tiny-canvas"),
-    ("last-outpost", "last-outpost.png", "Last Outpost", "Action · Strategy", "action",
+    ("last-outpost", "last-outpost.webp", "Last Outpost", "Action · Strategy", "action",
      "Hold the line.",
      "Soldier defence across 120 missions with turrets and traps, plus Conquest: a tower war on low-poly islands.",
      "iap", "last-outpost"),
@@ -175,6 +175,49 @@ GAMES = [
      "plain", None),
 ]
 
+# each game's own art direction (see ART_DIRECTION.md in its repo): keyed by icon file name
+LOOK = {
+    "stickbot-brawl": ('Comic-book print', ['#E63946', '#1D3557', '#F1FAEE', '#FFD60A', '#111111']),
+    "vertex-racer": ('Art Deco travel poster', ['#1F6F78', '#E9D8A6', '#CA6702', '#001219', '#AE2012']),
+    "unjam-lot": ('Bauhaus geometry', ['#F2E8CF', '#D62828', '#003049', '#FCBF49', '#2B2D42']),
+    "block-buster-match": ('1980s Memphis design', ['#FF6B9A', '#3EC1D3', '#FFE156', '#B8A9FA', '#222222']),
+    "flag-triple-match": ('Vintage postage stamps', ['#EFE4CC', '#B23A48', '#2E4057', '#E0A458', '#5C5552']),
+    "cut-and-drop": ('Layered paper-cut', ['#2D6A4F', '#D4A373', '#E63946', '#FAEDCD', '#95D5B2']),
+    "gate-and-go": ('Jet-age airline poster', ['#2A9D8F', '#F4A261', '#FAF3DD', '#264653', '#E76F51']),
+    "studio-tycoon": ('1990s desktop software', ['#008080', '#C0C0C0', '#000080', '#FFFFFF', '#D7263D']),
+    "cozy-rooms": ('Warm gouache illustration', ['#A3B18A', '#E07A5F', '#F2CC8F', '#F4F1DE', '#3D405B']),
+    "tiny-canvas": ('Cross-stitch embroidery', ['#EDE0D4', '#C9184A', '#3A86FF', '#FFBE0B', '#9C6644']),
+    "last-outpost": ('Military stencil print', ['#606C38', '#DDA15E', '#BC6C25', '#283618', '#FEFAE0']),
+    "place-it-right": ('Mosaic and terrazzo', ['#F5F0E6', '#C8553D', '#28666E', '#F2A541', '#3A3A3A']),
+    "pitch-alchemy": ('Floodlight screen print', ['#C6FF00', '#0B1F14', '#F8F9FA', '#1B4332', '#FF5400']),
+    "echo-rush": ('Night-photo vector', ['#0B132B', '#1C2541', '#FFB703', '#E63946', '#CDE7F0']),
+    "tempo-hare": ('Crayon picture book', ['#8AB17D', '#F4A259', '#5B5F97', '#FFF8E7', '#2B59C3']),
+    "ricochet-sniper": ('1960s spy-title cut paper', ['#F77F00', '#111111', '#FCEFD4', '#D62828', '#6C757D']),
+    "ink-line": ('Sumi-e ink brush on rice paper', ['#F4EFE6', '#1A1A1A', '#C1121F', '#8D8D8D', '#6A994E']),
+    "rain-haven": ('Wet-on-wet watercolour', ['#577590', '#4D908E', '#F9F7F3', '#F9C74F', '#6D597A']),
+    "slice-empire": ('1950s pizzeria enamel sign', ['#C1121F', '#FDF0D5', '#386641', '#E09F3E', '#2B2118']),
+    "blaze-assembly": ('Dusk light painting', ['#3C096C', '#FF9E00', '#FFD60A', '#FF5400', '#10002B']),
+    "netops-lab": ('Cyanotype blueprint', ['#1B4F8A', '#2C6FB3', '#F1F5F9', '#FF7F11', '#7BD389']),
+    "glow-huddle": ('Felt puppet diorama', ['#344E41', '#FFB703', '#3A0CA3', '#F1E3D3', '#F72585']),
+    "handset-hustle": ('Y2K translucent plastic', ['#4CC9F0', '#B5E48C', '#D9D9D9', '#7209B7', '#101820']),
+    "borrowed-footstep": ('Two-colour risograph', ['#FF48B0', '#00A6A6', '#F5F1E8', '#3D3D6B', '#1E1E2E']),
+    "dont-touch-my-shadow": ('Shadow-puppet theatre', ['#F6BD60', '#F7EDE2', '#22223B', '#84A59D', '#F28482']),
+    "butter-side-up": ('1950s kitchen advert', ['#A8DADC', '#FFE66D', '#EF476F', '#D4A373', '#457B9D']),
+    "cart-corral": ('Claymation', ['#2A9D8F', '#F77F00', '#F1FAEE', '#3D405B', '#FFD166']),
+    "duck-traffic-controller": ('Woodblock print', ['#1D3557', '#F1FAEE', '#FFC300', '#B5651D', '#A8DADC']),
+    "one-trip-only": ('Instruction-manual line art', ['#FFFFFF', '#1B1B1B', '#FB8500', '#ADB5BD', '#E9D8A6']),
+    "dont-let-him-escape": ('Die-cut vinyl sticker', ['#A9DEF9', '#80ED99', '#FFD166', '#6A4C93', '#FFFFFF']),
+    "dont-wake-the-soup": ('Felt appliqué patch', ['#E76F51', '#FFF3E0', '#2A9D8F', '#264653', '#E9EDF0']),
+    "last-ice-cube": ('Two-colour linocut', ['#48CAE4', '#D00000', '#FFF8E8', '#03045E', '#90E0EF']),
+    "one-room-one-lie": ('Symmetrical pastel diorama', ['#E5989B', '#B5CDA3', '#E9C46A', '#FAF3EB', '#3D3D3D']),
+    "pigeon-knows": ('Film-noir ink wash', ['#141414', '#9E9E9E', '#F2F2F2', '#D62828', '#E9C46A']),
+    "return-my-face": ('Cut-paper collage', ['#EDEDE9', '#FF006E', '#00B4D8', '#F1DCA7', '#1D1D1D']),
+    "tiny-ghost-job": ('Ballpoint office doodle', ['#FBFBF8', '#1D4ED8', '#FFE600', '#E5383B', '#6C757D']),
+    "unpaid-ant": ('Field-guide engraving', ['#F4E9D8', '#704214', '#6B8E23', '#FFFFFF', '#9B2226']),
+    "wrong-vending-machine": ('Vintage tin-toy lithograph', ['#9BE7C4', '#E63946', '#FFF1D6', '#A0522D', '#1D3557']),
+    "spark-logic": ('Chalk on a blackboard', ['#111315', '#E8E8E8', '#FFE600', '#FF3B30', '#3A3F44']),
+}
+
 APPS = [
     ("BunyadIlm", "Education", "An offline-first Android guide to the education systems of 30 countries and the pathways for applying between them.", "bunyadilm"),
     ("ZB Chat", "Messaging", "A private, end-to-end encrypted messenger for exactly two people, working over the internet, local Wi-Fi, a hotspot or Bluetooth, with no central server on the message path.", "zb-chat"),
@@ -185,12 +228,18 @@ TECH = [
     ("C++ GDExtension", "B_RC: Vertex Racer is written in C++ on top of Godot, with unit-tested driving physics, AI rivals and a streamed coast road."),
     ("Mobile Services SDK", "Our own Godot add-on for Google Play Billing, AdMob, Firebase Analytics and Google's consent form, with the native code in our own repository and every feature off unless a game turns it on."),
     ("Arcade server", "One small server for all our online games: optional accounts, friends, invites, matchmaking and a relay for game data and voice. It never stores matches or voice."),
+    ("Own look per game", "Every game has its own art direction: one medium (paper-cut, risograph, linocut, woodblock, watercolour and more), one five-colour palette and one shape language, shown on each card. No shared house style."),
     ("Proven levels", "Puzzle levels are checked by solvers and automated play-throughs before release, so every level can be won."),
     ("Automated releases", "Each game builds a signed Android App Bundle in CI and can upload straight to Google Play testing tracks."),
 ]
 
 def icon(src):
     return f'<img class="icon" src="assets/games/{src}" alt="" width="72" height="72" loading="lazy" decoding="async">'
+
+def look(ic):
+    lab, pal = LOOK[ic.rsplit(".", 1)[0]]
+    sw = "".join(f'<i style="background:{h}"></i>' for h in pal)
+    return f'<p class="look"><span class="sw" aria-hidden="true">{sw}</span>Look: {e(lab)}</p>'
 
 def card(g):
     slug, ic, name, genre, filt, tag, line, prof, pol = g
@@ -206,6 +255,7 @@ def card(g):
           <p class="genre">{genre} <span class="status">In development</span></p>
           <h3>{name}</h3>
           <p class="tag">{tag}</p>
+          {look(ic)}
           <p class="line">{line}</p>
           <ul class="chips">{chips}</ul>
           <p class="links">{pol_link}</p>
@@ -325,6 +375,9 @@ html = f'''<!doctype html>
     .filters button {{ font: inherit; font-size: .9rem; font-weight: 600; border: 1px solid var(--rule); background: var(--card);
       color: var(--fg); border-radius: 999px; padding: 6px 14px; cursor: pointer; min-height: 40px; }}
     .filters button[aria-pressed="true"] {{ background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }}
+    .look {{ display: flex; align-items: center; gap: 8px; margin: 2px 0 6px; font-size: .85rem; color: var(--dim); }}
+    .look .sw {{ display: inline-flex; border-radius: 4px; overflow: hidden; border: 1px solid var(--rule); flex: none; }}
+    .look .sw i {{ width: 12px; height: 12px; display: block; }}
     .count {{ color: var(--dim); font-size: .9rem; margin: -8px 0 16px; }}
     .games {{ list-style: none; padding: 0; margin: 0; display: grid; gap: 16px;
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }}
