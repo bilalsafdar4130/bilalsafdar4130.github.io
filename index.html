@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Enigvra Studio | Android games</title>
-<meta name="description" content="Enigvra Studio makes Android games. SparkLogic is on Google Play.">
+<meta name="description" content="Enigvra Studio makes Android games. SparkLogic is on Google Play and 38 more are coming.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#06060b">
 <meta property="og:title" content="Enigvra Studio">
@@ -14,134 +14,105 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-192.png" sizes="192x192">
 <style>
-:root{--bg:#06060b;--fg:#f2f3f8;--dim:#9a9bb0;--line:rgba(255,255,255,.09);--glass:rgba(255,255,255,.04);--c1:#40f2ff;--c2:#8a5cff;--c3:#ff5c9d}
+:root{--bg:#06060b;--fg:#f2f3f8;--dim:#9a9bb0;--line:rgba(255,255,255,.1);--glass:rgba(255,255,255,.05);--c1:#40f2ff;--c2:#8a5cff;--c3:#ff5c9d}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden}
 a{color:inherit}
-a:focus-visible,button:focus-visible{outline:2px solid var(--c1);outline-offset:3px;border-radius:8px}
-.wrap{max-width:72rem;margin:0 auto;padding:0 20px}
-nav.top{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:10;width:min(72rem,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(10,10,18,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-nav.top img{height:30px;display:block}
-nav.top div{display:flex;gap:22px;font-size:.92rem;font-weight:600}
-nav.top a{text-decoration:none;color:var(--dim);transition:color .2s}
-nav.top a:hover{color:var(--fg)}
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;isolation:isolate;overflow:hidden}
-#stage{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:0;transition:opacity 1.5s}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--c1);outline-offset:3px;border-radius:10px}
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:0;transition:opacity 1.5s}
 #stage.on{opacity:1}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(48rem 30rem at 78% 40%,rgba(138,92,255,.28),transparent 70%),radial-gradient(40rem 26rem at 10% 90%,rgba(64,242,255,.14),transparent 70%)}
-.hero .wrap{width:100%}.hero-in{padding-top:90px;max-width:36rem}
-.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--c1);margin:0 0 18px}
-h1{font-size:clamp(2.6rem,6.5vw,4.8rem);line-height:.98;letter-spacing:-.04em;margin:0 0 22px;font-weight:800}
+body::before{content:"";position:fixed;inset:0;z-index:0;background:radial-gradient(50rem 32rem at 80% 30%,rgba(138,92,255,.25),transparent 70%),radial-gradient(40rem 26rem at 5% 100%,rgba(64,242,255,.13),transparent 70%)}
+.app{position:relative;z-index:1;height:100svh;display:grid;grid-template-columns:minmax(18rem,26rem) 1fr;grid-template-rows:1fr auto;gap:20px 36px;padding:22px clamp(16px,3vw,44px) 14px}
+.side{display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:0}
+.side img.logo{height:34px;width:auto;align-self:flex-start}
+h1{font-size:clamp(2.2rem,4.6vw,3.8rem);line-height:1;letter-spacing:-.04em;margin:0;font-weight:800}
 .grad{background:linear-gradient(95deg,var(--c1),var(--c2) 55%,var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:var(--dim);font-size:1.15rem;margin:0 0 30px;max-width:30rem}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s;border:1px solid var(--line)}
-.btn.main{background:linear-gradient(95deg,var(--c1),var(--c2));color:#05050a;border:0;box-shadow:0 0 0 rgba(64,242,255,0)}
-.btn.main:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(64,242,255,.35)}
-.btn.ghost{background:var(--glass);backdrop-filter:blur(8px)}
-.btn.ghost:hover{border-color:var(--c1);transform:translateY(-2px)}
-section{padding:96px 0 0}
-h2{font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.03em;margin:0 0 8px;line-height:1.1}
-.sub{color:var(--dim);margin:0 0 32px}
-.feature{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;padding:30px;border-radius:28px;border:1px solid var(--line);background:linear-gradient(120deg,rgba(64,242,255,.10),rgba(138,92,255,.12) 60%,rgba(255,92,157,.08));overflow:hidden}
-.feature img{width:120px;height:120px;border-radius:28px;box-shadow:0 14px 50px rgba(64,242,255,.35)}
-.feature h3{margin:0 0 6px;font-size:1.7rem;letter-spacing:.08em}
-.feature p{margin:0;color:var(--dim);max-width:34rem}
-.live{display:inline-block;margin-bottom:10px;padding:2px 12px;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:rgba(64,242,255,.15);color:var(--c1)}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
-.filters button{font:inherit;font-size:.9rem;font-weight:600;color:var(--dim);background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:8px 18px;cursor:pointer;transition:all .2s}
+.lead{margin:0;color:var(--dim)}
+.info{padding:18px;border-radius:22px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;grid-template-columns:64px 1fr;gap:4px 14px;align-items:center}
+.info img{width:64px;height:64px;border-radius:16px;grid-row:span 2;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.info .gn{margin:0;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c1)}
+.info h2{margin:0;font-size:1.2rem;line-height:1.2}
+.info p.d{grid-column:1/-1;margin:8px 0 0;color:var(--dim)}
+.btn{display:inline-block;margin-top:12px;padding:11px 20px;border-radius:999px;font-weight:700;text-decoration:none;background:linear-gradient(95deg,var(--c1),var(--c2));color:#05050a;transition:transform .2s,box-shadow .2s;grid-column:1/-1;justify-self:start}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(64,242,255,.35)}
+.btn[hidden]{display:none}
+.wall{display:flex;flex-direction:column;min-height:0;min-width:0}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.filters button{font-size:.82rem;font-weight:600;color:var(--dim);background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer;transition:all .2s}
 .filters button:hover{color:var(--fg)}
 .filters button[aria-pressed=true]{color:#05050a;background:var(--fg);border-color:var(--fg)}
-.games{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));perspective:1000px}
-.game{position:relative;display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:24px;border:1px solid var(--line);background:var(--glass);transform-style:preserve-3d;transition:transform .15s ease-out,border-color .3s,background .3s}
-.game[hidden]{display:none}
-.game:hover{border-color:rgba(64,242,255,.5);background:rgba(255,255,255,.07)}
-.game .icon{width:84px;height:84px;border-radius:21px;box-shadow:0 12px 32px rgba(0,0,0,.6)}
-.game h3{margin:0;font-size:1.2rem;letter-spacing:-.01em}
-.genre{margin:0 0 2px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c1)}
-.tag{margin:4px 0 0;color:var(--dim);font-size:.95rem}
-.soon{margin-top:auto;font-size:.78rem;font-weight:700;color:var(--dim)}
-.apps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}
-.app{padding:26px;border-radius:24px;border:1px solid var(--line);background:var(--glass)}
-.app h3{margin:0 0 8px;font-size:1.3rem}.app p:last-child{margin:0;color:var(--dim)}
-footer{margin-top:110px;padding:34px 0 48px;border-top:1px solid var(--line);color:var(--dim);font-size:.88rem}
-footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
-footer a{text-decoration:none;border-bottom:1px solid var(--line)}footer a:hover{color:var(--fg)}
-footer p{margin:14px 0 0;font-size:.8rem;opacity:.7}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.reveal.in{opacity:1;transform:none}
-@media(max-width:640px){nav.top div{gap:14px;font-size:.85rem}nav.top img{height:24px}.feature{grid-template-columns:1fr}.hero .wrap{width:100%}.hero-in{padding-top:110px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.game{transition:none}}
+.grid{flex:1;min-height:0;display:flex;flex-wrap:wrap;gap:var(--g,12px);align-content:center;justify-content:center;perspective:900px}
+.ic{position:relative;width:var(--s,72px);height:var(--s,72px);padding:0;border:0;border-radius:calc(var(--s,72px)*.24);background:none;cursor:pointer;transition:transform .18s ease-out,opacity .3s,filter .3s;box-shadow:0 6px 20px rgba(0,0,0,.55)}
+.ic img{width:100%;height:100%;border-radius:inherit;display:block;pointer-events:none}
+.ic:hover,.ic.sel{transform:translateY(-4px) scale(1.12);z-index:2;box-shadow:0 12px 34px rgba(64,242,255,.35)}
+.ic.sel::after{content:"";position:absolute;inset:-4px;border-radius:inherit;border:2px solid var(--c1)}
+.ic.off{opacity:.12;filter:grayscale(1);pointer-events:none}
+.ic.live::before{content:"";position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:var(--c1);box-shadow:0 0 12px var(--c1);z-index:3}
+.bar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;justify-content:space-between;color:var(--dim);font-size:.82rem;border-top:1px solid var(--line);padding-top:10px}
+.bar .apps{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar .apps button{background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:3px 12px;cursor:pointer;font-size:.8rem}
+.bar .apps button:hover{border-color:var(--c1)}
+.bar a{text-decoration:none;border-bottom:1px solid var(--line)}.bar a:hover{color:var(--fg)}
+@media(max-width:820px){
+body{font-size:14px}
+.app{grid-template-columns:1fr;grid-template-rows:auto 1fr auto auto;gap:10px;padding:12px 14px calc(8px + env(safe-area-inset-bottom))}
+.side{display:contents}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.side img.logo{height:26px}
+h1{font-size:1.5rem}.lead{display:none}
+.info{grid-row:3;padding:12px;grid-template-columns:48px 1fr}.info img{width:48px;height:48px;border-radius:12px}
+.info p.d{margin-top:4px}.btn{margin-top:6px;padding:9px 16px}
+.wall{grid-row:2}.filters{margin-bottom:8px;flex-wrap:nowrap;overflow-x:auto}.filters button{white-space:nowrap}
+.bar{grid-row:4;font-size:.75rem}
+}
+@media(min-width:821px){.top{display:contents}}
+@media(prefers-reduced-motion:reduce){.ic,.btn{transition:none}}
 </style>
 </head>
 <body>
-<nav class="top" aria-label="Main"><a href="#top" aria-label="Enigvra Studio home"><img src="assets/enigvra-logo-dark.svg" alt="Enigvra Studio" width="100" height="30"></a><div><a href="#games">Games</a><a href="#apps">Apps</a><a href="#contact">Contact</a></div></nav>
-<header class="hero" id="top">
 <canvas id="stage" aria-hidden="true"></canvas>
-<div class="wrap"><div class="hero-in">
-<p class="eyebrow">Enigvra Studio</p>
-<h1>Simple <span class="grad">Android games.</span></h1>
-<p class="lead">Puzzle, racing, fighting and tycoon games. SparkLogic is out now and 38 more are coming.</p>
-<div class="btns"><a class="btn main" href="https://play.google.com/store/apps/details?id=com.bilalsafdar.sparklogic">Get SparkLogic</a><a class="btn ghost" href="#games">See all games</a></div>
-</div></div>
-</header>
-<main class="wrap">
-<section aria-labelledby="f-h" class="reveal"><h2 id="f-h">Out now</h2><p class="sub">Available on Google Play.</p>
-<div class="feature"><img src="assets/games/spark-logic.webp" alt="" width="120" height="120"><div><span class="live">On Google Play</span><h3>SPARKLOGIC</h3><p>Trace the circuit to light every bulb.</p></div><a class="btn main" href="https://play.google.com/store/apps/details?id=com.bilalsafdar.sparklogic">Get it on Google Play</a></div></section>
-<section id="games" aria-labelledby="g-h" class="reveal"><h2 id="g-h">Coming soon</h2><p class="sub">In development.</p>
+<div class="app">
+<div class="side">
+<div class="top"><img class="logo" src="assets/enigvra-logo-dark.svg" alt="Enigvra Studio" width="112" height="34"><h1>Simple <span class="grad">Android games.</span></h1></div>
+<p class="lead">Puzzle, racing, fighting and tycoon games. SparkLogic is out now. 38 more are coming. Tap an icon to see how it plays.</p>
+<div class="info" id="info" aria-live="polite"></div>
+</div>
+<main class="wall">
 <div class="filters" role="group" aria-label="Filter games"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="puzzle">Puzzle</button><button aria-pressed="false" data-f="action">Action</button><button aria-pressed="false" data-f="sim">Tycoon</button><button aria-pressed="false" data-f="relax">Relax</button><button aria-pressed="false" data-f="online">Online</button></div>
-<ul class="games" id="gamelist">
-<li class="game" id="stickbot-brawl" data-f="action online"><img class="icon" src="assets/games/stickbot-brawl.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Fighting · Online</p><h3>Stickbot Brawl</h3><p class="tag">Fight robots in 2.5D arenas. Play alone, on the same Wi-Fi, or online.</p></div></li>
-<li class="game" id="vertex-racer" data-f="action online"><img class="icon" src="assets/games/vertex-racer.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Racing · Online</p><h3>B_RC: Vertex Racer</h3><p class="tag">Race down coast roads using only gas and brake. Play the AI or a friend online.</p></div></li>
-<li class="game" id="unjam-lot" data-f="puzzle"><img class="icon" src="assets/games/unjam-lot.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Puzzle</p><h3>Unjam Lot</h3><p class="tag">Slide the cars out of the way to clear the parking lot.</p></div></li>
-<li class="game" id="block-buster-match" data-f="puzzle"><img class="icon" src="assets/games/block-buster-match.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Puzzle</p><h3>Block Buster Match</h3><p class="tag">Place blocks on the board to fill and clear rows.</p></div></li>
-<li class="game" id="flag-triple-match" data-f="puzzle"><img class="icon" src="assets/games/flag-triple-match.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Puzzle</p><h3>Flag Triple Match</h3><p class="tag">Pick tiles to match three of the same flag.</p></div></li>
-<li class="game" id="cut-and-drop" data-f="puzzle"><img class="icon" src="assets/games/cut-and-drop.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Puzzle</p><h3>Cut &amp; Drop</h3><p class="tag">Cut the rope so the ball drops where it needs to go.</p></div></li>
-<li class="game" id="gate-and-go" data-f="sim"><img class="icon" src="assets/games/gate-and-go.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Tycoon</p><h3>Gate &amp; Go</h3><p class="tag">Build an airport and draw a taxi route for each plane.</p></div></li>
-<li class="game" id="studio-tycoon" data-f="sim"><img class="icon" src="assets/games/studio-tycoon.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Tycoon</p><h3>Studio Tycoon</h3><p class="tag">Run a software company: take jobs, ship them, and grow.</p></div></li>
-<li class="game" id="cozy-rooms" data-f="relax"><img class="icon" src="assets/games/cozy-rooms.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Design</p><h3>Cozy Rooms</h3><p class="tag">Place furniture to decorate a room for each client.</p></div></li>
-<li class="game" id="tiny-canvas" data-f="relax"><img class="icon" src="assets/games/tiny-canvas.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Creative</p><h3>Tiny Canvas</h3><p class="tag">Fill in pixel pictures, solve weave puzzles, or draw freely.</p></div></li>
-<li class="game" id="last-outpost" data-f="action"><img class="icon" src="assets/games/last-outpost.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Action · Strategy</p><h3>Last Outpost</h3><p class="tag">Defend your base with turrets and traps, or take islands in a tower war.</p></div></li>
-<li class="game" id="place-it-right" data-f="puzzle"><img class="icon" src="assets/games/place-it-right.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Puzzle</p><h3>Place It Right</h3><p class="tag">Drag each coloured piece onto its outline.</p></div></li>
-<li class="game" id="pitch-alchemy" data-f="action"><img class="icon" src="assets/games/pitch-alchemy.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Sports</p><h3>Pitch Alchemy</h3><p class="tag">Grow one player through a 5-a-side football league.</p></div></li>
-<li class="game" id="midnight-mile" data-f="puzzle action"><img class="icon" src="assets/games/echo-rush.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Puzzle · Driving</p><h3>Midnight Mile: Lumen Bay</h3><p class="tag">Drive a route. Your last drive replays as a car while you drive the next.</p></div></li>
-<li class="game" id="animal-chaos" data-f="action"><img class="icon" src="assets/games/tempo-hare.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Stealth · Action</p><h3>Animal Chaos: The Great Escape</h3><p class="tag">Lead zoo animals past the keepers and free the others.</p></div></li>
-<li class="game" id="sniper-mission" data-f="action"><img class="icon" src="assets/games/ricochet-sniper.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Action</p><h3>Sniper Mission</h3><p class="tag">Pick out targets from a rooftop and protect the hostages.</p></div></li>
-<li class="game" id="ink-line" data-f="puzzle"><img class="icon" src="assets/games/ink-line.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Puzzle · Physics</p><h3>Ink Line</h3><p class="tag">Draw a line to guide the ball into the cup.</p></div></li>
-<li class="game" id="rain-haven" data-f="relax"><img class="icon" src="assets/games/rain-haven.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Relax · Sleep</p><h3>Rain Haven</h3><p class="tag">Mix rain and nature sounds to relax or sleep.</p></div></li>
-<li class="game" id="slice-empire" data-f="sim"><img class="icon" src="assets/games/slice-empire.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Idle tycoon</p><h3>Slice Empire</h3><p class="tag">Carry pizzas to the counter, buy upgrades, and open branches.</p></div></li>
-<li class="game" id="blaze-assembly" data-f="relax"><img class="icon" src="assets/games/blaze-assembly.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Idle · Arcade</p><h3>Blaze Assembly</h3><p class="tag">Plant sparklers along an outline, then light them to see the picture.</p></div></li>
-<li class="game" id="netops-lab" data-f="sim"><img class="icon" src="assets/games/netops-lab.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Simulation · Learning</p><h3>NetOps Lab</h3><p class="tag">Fix office network problems with real commands.</p></div></li>
-<li class="game" id="glow-huddle" data-f="action"><img class="icon" src="assets/games/glow-huddle.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Action · Survival</p><h3>Glow Huddle</h3><p class="tag">Tap the monsters that creep into your lantern light.</p></div></li>
-<li class="game" id="handset-hustle" data-f="sim"><img class="icon" src="assets/games/handset-hustle.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Tycoon</p><h3>Handset Hustle</h3><p class="tag">Design phones, upgrade your factory, and out-sell rivals.</p></div></li>
-<li class="game" id="borrowed-footstep" data-f="puzzle"><img class="icon" src="assets/games/borrowed-footstep.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Puzzle-platformer</p><h3>The Borrowed Footstep</h3><p class="tag">Your past moves replay as an echo. Use it to press plates and open doors.</p></div></li>
-<li class="game" id="dont-touch-my-shadow" data-f="puzzle"><img class="icon" src="assets/games/dont-touch-my-shadow.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Puzzle-platformer</p><h3>Don't Touch My Shadow</h3><p class="tag">Move the lamps so your shadow lands in the frame.</p></div></li>
-<li class="game" id="butter-side-up" data-f="action"><img class="icon" src="assets/games/butter-side-up.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Physics arcade</p><h3>Butter Side Up</h3><p class="tag">Launch toast from a toaster and land it on the plate.</p></div></li>
-<li class="game" id="cart-corral" data-f="puzzle"><img class="icon" src="assets/games/cart-corral.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Puzzle · 3D</p><h3>Cart Corral</h3><p class="tag">Push shopping carts into the right parking bays.</p></div></li>
-<li class="game" id="duck-traffic-controller" data-f="puzzle"><img class="icon" src="assets/games/duck-traffic-controller.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Puzzle · 3D</p><h3>Duck Traffic Controller</h3><p class="tag">Turn taps to steer each duck to its gate.</p></div></li>
-<li class="game" id="one-trip-only" data-f="puzzle"><img class="icon" src="assets/games/one-trip-only.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Puzzle · 3D</p><h3>One Trip Only</h3><p class="tag">Fit all the objects into a small lift in one trip.</p></div></li>
-<li class="game" id="dont-let-him-escape" data-f="puzzle"><img class="icon" src="assets/games/dont-let-him-escape.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Planning puzzle</p><h3>Please Don't Let Him Escape</h3><p class="tag">Place blocks, planks and springs in a jar to keep the creature in.</p></div></li>
-<li class="game" id="dont-wake-the-soup" data-f="puzzle"><img class="icon" src="assets/games/dont-wake-the-soup.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Timing puzzle</p><h3>Don't Wake the Soup</h3><p class="tag">Lower each ingredient into the soup without waking it.</p></div></li>
-<li class="game" id="last-ice-cube" data-f="puzzle"><img class="icon" src="assets/games/last-ice-cube.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Survival puzzle</p><h3>The Last Ice Cube</h3><p class="tag">Cross each kitchen before the ice cube melts.</p></div></li>
-<li class="game" id="one-room-one-lie" data-f="puzzle"><img class="icon" src="assets/games/one-room-one-lie.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Observation mystery</p><h3>One Room, One Lie</h3><p class="tag">Find the one impossible detail in each room.</p></div></li>
-<li class="game" id="pigeon-knows" data-f="puzzle"><img class="icon" src="assets/games/pigeon-knows.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Observation mystery</p><h3>The Pigeon Knows</h3><p class="tag">Watch the room, then work out what the pigeon took.</p></div></li>
-<li class="game" id="return-my-face" data-f="puzzle"><img class="icon" src="assets/games/return-my-face.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Funny puzzle</p><h3>Return My Face</h3><p class="tag">Build the right face for each situation.</p></div></li>
-<li class="game" id="tiny-ghost-job" data-f="puzzle"><img class="icon" src="assets/games/tiny-ghost-job.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Stealth comedy</p><h3>The Tiny Ghost Has a Job</h3><p class="tag">Carry documents to the desk without being seen.</p></div></li>
-<li class="game" id="unpaid-ant" data-f="puzzle"><img class="icon" src="assets/games/unpaid-ant.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Physics puzzle</p><h3>The Unpaid Ant</h3><p class="tag">Push and carry crumbs through a giant house.</p></div></li>
-<li class="game" id="wrong-vending-machine" data-f="puzzle"><img class="icon" src="assets/games/wrong-vending-machine.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">Combination puzzle</p><h3>Wrong Vending Machine</h3><p class="tag">Combine two objects to make the customer's order.</p></div></li>
-</ul></section>
-<section id="apps" aria-labelledby="a-h" class="reveal"><h2 id="a-h">Apps</h2><p class="sub">Other projects.</p><div class="apps">
-<article class="app"><p class="genre">Education</p><h3>BunyadIlm</h3><p>An offline-first Android guide to the education systems of 30 countries and the pathways for applying between them.</p></article>
-<article class="app"><p class="genre">Messaging</p><h3>ZB Chat</h3><p>A private, end-to-end encrypted messenger for exactly two people, working over the internet, local Wi-Fi, a hotspot or Bluetooth, with no central server on the message path.</p></article>
-</div></section>
+<div class="grid" id="grid"></div>
 </main>
-<footer id="contact"><div class="wrap"><div class="row"><span><strong style="color:var(--fg)">Enigvra Studio</strong> &middot; Publishers and press: <a href="mailto:bilalsafdar3014@gmail.com">bilalsafdar3014@gmail.com</a></span><span><a href="https://bilalsafdar4130.github.io/privacy-policies/">Privacy policies</a></span></div>
-<p>&copy; 2026 Bilal Safdar, trading as Enigvra Studio. All rights reserved. Google Play is a trademark of Google LLC.</p></div></footer>
+<footer class="bar"><span class="apps">Apps: <span id="apps"></span></span><span><a href="mailto:bilalsafdar3014@gmail.com">bilalsafdar3014@gmail.com</a> &middot; <a href="https://bilalsafdar4130.github.io/privacy-policies/">Privacy policies</a> &middot; &copy; 2026 Bilal Safdar, Enigvra Studio</span></footer>
+</div>
 <script>
-(function(){var b=document.querySelectorAll('.filters button'),c=document.querySelectorAll('#gamelist .game');
-b.forEach(function(x){x.addEventListener('click',function(){var f=x.dataset.f;c.forEach(function(g){g.hidden=!(f==='all'||(' '+g.dataset.f+' ').indexOf(' '+f+' ')>-1)});b.forEach(function(y){y.setAttribute('aria-pressed',String(y===x))})})});
-var io=new IntersectionObserver(function(e){e.forEach(function(i){if(i.isIntersecting){i.target.classList.add('in');io.unobserve(i.target)}})},{threshold:.08});document.querySelectorAll('.reveal').forEach(function(r){io.observe(r)});
-if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)c.forEach(function(g){g.addEventListener('pointermove',function(e){var r=g.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;g.style.transform='rotateY('+x*14+'deg) rotateX('+-y*14+'deg) translateZ(8px)'});g.addEventListener('pointerleave',function(){g.style.transform=''})});
+(function(){
+var D={"items": [{"n": "SparkLogic", "g": "Puzzle", "d": "Trace the circuit to light every bulb.", "i": "spark-logic.webp", "f": "puzzle", "live": 1}, {"n": "Stickbot Brawl", "g": "Fighting \u00b7 Online", "d": "Fight robots in 2.5D arenas. Play alone, on the same Wi-Fi, or online.", "i": "stickbot-brawl.webp", "f": "action online"}, {"n": "B_RC: Vertex Racer", "g": "Racing \u00b7 Online", "d": "Race down coast roads using only gas and brake. Play the AI or a friend online.", "i": "vertex-racer.webp", "f": "action online"}, {"n": "Unjam Lot", "g": "Puzzle", "d": "Slide the cars out of the way to clear the parking lot.", "i": "unjam-lot.webp", "f": "puzzle"}, {"n": "Block Buster Match", "g": "Puzzle", "d": "Place blocks on the board to fill and clear rows.", "i": "block-buster-match.webp", "f": "puzzle"}, {"n": "Flag Triple Match", "g": "Puzzle", "d": "Pick tiles to match three of the same flag.", "i": "flag-triple-match.webp", "f": "puzzle"}, {"n": "Cut & Drop", "g": "Puzzle", "d": "Cut the rope so the ball drops where it needs to go.", "i": "cut-and-drop.webp", "f": "puzzle"}, {"n": "Gate & Go", "g": "Tycoon", "d": "Build an airport and draw a taxi route for each plane.", "i": "gate-and-go.webp", "f": "sim"}, {"n": "Studio Tycoon", "g": "Tycoon", "d": "Run a software company: take jobs, ship them, and grow.", "i": "studio-tycoon.webp", "f": "sim"}, {"n": "Cozy Rooms", "g": "Design", "d": "Place furniture to decorate a room for each client.", "i": "cozy-rooms.webp", "f": "relax"}, {"n": "Tiny Canvas", "g": "Creative", "d": "Fill in pixel pictures, solve weave puzzles, or draw freely.", "i": "tiny-canvas.webp", "f": "relax"}, {"n": "Last Outpost", "g": "Action \u00b7 Strategy", "d": "Defend your base with turrets and traps, or take islands in a tower war.", "i": "last-outpost.webp", "f": "action"}, {"n": "Place It Right", "g": "Puzzle", "d": "Drag each coloured piece onto its outline.", "i": "place-it-right.webp", "f": "puzzle"}, {"n": "Pitch Alchemy", "g": "Sports", "d": "Grow one player through a 5-a-side football league.", "i": "pitch-alchemy.webp", "f": "action"}, {"n": "Midnight Mile: Lumen Bay", "g": "Puzzle \u00b7 Driving", "d": "Drive a route. Your last drive replays as a car while you drive the next.", "i": "echo-rush.webp", "f": "puzzle action"}, {"n": "Animal Chaos: The Great Escape", "g": "Stealth \u00b7 Action", "d": "Lead zoo animals past the keepers and free the others.", "i": "tempo-hare.webp", "f": "action"}, {"n": "Sniper Mission", "g": "Action", "d": "Pick out targets from a rooftop and protect the hostages.", "i": "ricochet-sniper.webp", "f": "action"}, {"n": "Ink Line", "g": "Puzzle \u00b7 Physics", "d": "Draw a line to guide the ball into the cup.", "i": "ink-line.webp", "f": "puzzle"}, {"n": "Rain Haven", "g": "Relax \u00b7 Sleep", "d": "Mix rain and nature sounds to relax or sleep.", "i": "rain-haven.webp", "f": "relax"}, {"n": "Slice Empire", "g": "Idle tycoon", "d": "Carry pizzas to the counter, buy upgrades, and open branches.", "i": "slice-empire.webp", "f": "sim"}, {"n": "Blaze Assembly", "g": "Idle \u00b7 Arcade", "d": "Plant sparklers along an outline, then light them to see the picture.", "i": "blaze-assembly.webp", "f": "relax"}, {"n": "NetOps Lab", "g": "Simulation \u00b7 Learning", "d": "Fix office network problems with real commands.", "i": "netops-lab.webp", "f": "sim"}, {"n": "Glow Huddle", "g": "Action \u00b7 Survival", "d": "Tap the monsters that creep into your lantern light.", "i": "glow-huddle.webp", "f": "action"}, {"n": "Handset Hustle", "g": "Tycoon", "d": "Design phones, upgrade your factory, and out-sell rivals.", "i": "handset-hustle.webp", "f": "sim"}, {"n": "The Borrowed Footstep", "g": "Puzzle-platformer", "d": "Your past moves replay as an echo. Use it to press plates and open doors.", "i": "borrowed-footstep.webp", "f": "puzzle"}, {"n": "Don't Touch My Shadow", "g": "Puzzle-platformer", "d": "Move the lamps so your shadow lands in the frame.", "i": "dont-touch-my-shadow.webp", "f": "puzzle"}, {"n": "Butter Side Up", "g": "Physics arcade", "d": "Launch toast from a toaster and land it on the plate.", "i": "butter-side-up.webp", "f": "action"}, {"n": "Cart Corral", "g": "Puzzle \u00b7 3D", "d": "Push shopping carts into the right parking bays.", "i": "cart-corral.webp", "f": "puzzle"}, {"n": "Duck Traffic Controller", "g": "Puzzle \u00b7 3D", "d": "Turn taps to steer each duck to its gate.", "i": "duck-traffic-controller.webp", "f": "puzzle"}, {"n": "One Trip Only", "g": "Puzzle \u00b7 3D", "d": "Fit all the objects into a small lift in one trip.", "i": "one-trip-only.webp", "f": "puzzle"}, {"n": "Please Don't Let Him Escape", "g": "Planning puzzle", "d": "Place blocks, planks and springs in a jar to keep the creature in.", "i": "dont-let-him-escape.webp", "f": "puzzle"}, {"n": "Don't Wake the Soup", "g": "Timing puzzle", "d": "Lower each ingredient into the soup without waking it.", "i": "dont-wake-the-soup.webp", "f": "puzzle"}, {"n": "The Last Ice Cube", "g": "Survival puzzle", "d": "Cross each kitchen before the ice cube melts.", "i": "last-ice-cube.webp", "f": "puzzle"}, {"n": "One Room, One Lie", "g": "Observation mystery", "d": "Find the one impossible detail in each room.", "i": "one-room-one-lie.webp", "f": "puzzle"}, {"n": "The Pigeon Knows", "g": "Observation mystery", "d": "Watch the room, then work out what the pigeon took.", "i": "pigeon-knows.webp", "f": "puzzle"}, {"n": "Return My Face", "g": "Funny puzzle", "d": "Build the right face for each situation.", "i": "return-my-face.webp", "f": "puzzle"}, {"n": "The Tiny Ghost Has a Job", "g": "Stealth comedy", "d": "Carry documents to the desk without being seen.", "i": "tiny-ghost-job.webp", "f": "puzzle"}, {"n": "The Unpaid Ant", "g": "Physics puzzle", "d": "Push and carry crumbs through a giant house.", "i": "unpaid-ant.webp", "f": "puzzle"}, {"n": "Wrong Vending Machine", "g": "Combination puzzle", "d": "Combine two objects to make the customer's order.", "i": "wrong-vending-machine.webp", "f": "puzzle"}], "apps": [{"n": "BunyadIlm", "g": "Education", "d": "An offline-first Android guide to the education systems of 30 countries and the pathways for applying between them."}, {"n": "ZB Chat", "g": "Messaging", "d": "A private, end-to-end encrypted messenger for exactly two people, working over the internet, local Wi-Fi, a hotspot or Bluetooth, with no central server on the message path."}]},grid=document.getElementById('grid'),info=document.getElementById('info'),PLAY='https://play.google.com/store/apps/details?id=com.bilalsafdar.sparklogic',btns=[],cur=null;
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function show(it,b){
+ btns.forEach(function(x){x.classList.toggle('sel',x===b)});
+ var img=it.i?'<img src="assets/games/'+it.i+'" alt="" width="64" height="64">':'';
+ info.innerHTML=img+'<p class="gn">'+esc(it.g)+(it.live?' &middot; On Google Play':it.i?' &middot; Coming soon':' &middot; In development')+'</p><h2>'+esc(it.n)+'</h2><p class="d">'+esc(it.d)+'</p>'+(it.live?'<a class="btn" href="'+PLAY+'">Get it on Google Play</a>':'');
+ if(!it.i)info.style.gridTemplateColumns='1fr';else info.style.gridTemplateColumns='';
+}
+D.items.forEach(function(it){
+ var b=document.createElement('button');b.className='ic'+(it.live?' live':'');b.setAttribute('aria-label',it.n);b.title=it.n;b.dataset.f=it.f;
+ b.innerHTML='<img src="assets/games/'+it.i+'" alt="" width="160" height="160" decoding="async">';
+ b.addEventListener('click',function(){show(it,b)});b.addEventListener('mouseenter',function(){show(it,b)});
+ grid.appendChild(b);btns.push(b);
+});
+var ap=document.getElementById('apps');
+D.apps.forEach(function(a){var b=document.createElement('button');b.textContent=a.n;b.addEventListener('click',function(){show(a,null)});ap.appendChild(b)});
+show(D.items[0],btns[0]);
+document.querySelectorAll('.filters button').forEach(function(x){x.addEventListener('click',function(){var f=x.dataset.f;
+ document.querySelectorAll('.filters button').forEach(function(y){y.setAttribute('aria-pressed',String(y===x))});
+ btns.forEach(function(b){b.classList.toggle('off',!(f==='all'||(' '+b.dataset.f+' ').indexOf(' '+f+' ')>-1))})})});
+function fit(){
+ var w=grid.clientWidth,h=grid.clientHeight,n=btns.length,g=w<500?8:14,best=24;
+ for(var s=128;s>=24;s-=2){var c=Math.floor((w+g)/(s+g)),r=Math.floor((h+g)/(s+g));if(c*r>=n){best=s;break}}
+ grid.style.setProperty('--s',best+'px');grid.style.setProperty('--g',g+'px');
+}
+fit();addEventListener('resize',fit);
 })();
 </script>
 <script type="module">
@@ -152,32 +123,22 @@ if(ok){
 const T=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js').catch(()=>null);
 if(T){
 const r=new T.WebGLRenderer({canvas:c,alpha:true,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
-const sc=new T.Scene(),cam=new T.PerspectiveCamera(45,1,.1,100);cam.position.z=14;
-sc.add(new T.AmbientLight(0x6670ff,.6));
-const l1=new T.PointLight(0x40f2ff,260,40);l1.position.set(-6,4,6);sc.add(l1);
-const l2=new T.PointLight(0xff5c9d,220,40);l2.position.set(7,-3,5);sc.add(l2);
-const hub=new T.Group();sc.add(hub);
-const wire=new T.Mesh(new T.IcosahedronGeometry(3,1),new T.MeshBasicMaterial({color:0x40f2ff,wireframe:true,transparent:true,opacity:.22}));hub.add(wire);
-const ring=new T.Mesh(new T.TorusGeometry(3.9,.03,16,160),new T.MeshBasicMaterial({color:0x8a5cff}));ring.rotation.x=1.2;hub.add(ring);
-const ring2=ring.clone();ring2.rotation.set(.4,.8,0);ring2.material=new T.MeshBasicMaterial({color:0xff5c9d});hub.add(ring2);
-const names=['stickbot-brawl','vertex-racer','unjam-lot','block-buster-match','flag-triple-match','cut-and-drop','gate-and-go','studio-tycoon','cozy-rooms','tiny-canvas','last-outpost','place-it-right','pitch-alchemy','echo-rush'],ld=new T.TextureLoader(),cards=[],g=new T.PlaneGeometry(1.5,1.5);
-names.forEach((n,i)=>{const t=ld.load('assets/games/'+n+'.webp');t.colorSpace=T.SRGBColorSpace;
-const m=new T.Mesh(g,new T.MeshBasicMaterial({map:t,transparent:true,side:T.FrontSide}));
-m.userData={a:i/names.length*Math.PI*2,R:3+(i%3)*.5,y:((i*37)%10)/10*4-2};hub.add(m);cards.push(m)});
-const N=900,p=new Float32Array(N*3);for(let i=0;i<N*3;i++)p[i]=(Math.random()-.5)*50;
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(45,1,.1,100);cam.position.z=16;
+const grp=new T.Group();sc.add(grp);
+const mk=(geo,col,op)=>new T.Mesh(geo,new T.MeshBasicMaterial({color:col,wireframe:true,transparent:true,opacity:op}));
+const ico=mk(new T.IcosahedronGeometry(6,1),0x40f2ff,.16),oct=mk(new T.OctahedronGeometry(9,1),0x8a5cff,.12);grp.add(ico,oct);
+const ring=(R,col,rx,ry)=>{const m=new T.Mesh(new T.TorusGeometry(R,.025,12,200),new T.MeshBasicMaterial({color:col,transparent:true,opacity:.7}));m.rotation.set(rx,ry,0);grp.add(m);return m};
+const r1=ring(8,0xff5c9d,1.2,0),r2=ring(10.5,0x8a5cff,.5,.9),r3=ring(6.5,0x40f2ff,1.9,.3);
+const N=1000,p=new Float32Array(N*3);for(let i=0;i<N*3;i++)p[i]=(Math.random()-.5)*60;
 const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(p,3));
 const pts=new T.Points(pg,new T.PointsMaterial({size:.07,color:0xaab4ff,transparent:true,opacity:.6}));sc.add(pts);
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-let wide=true;
-const size=()=>{const w=c.clientWidth,h=c.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();wide=cam.aspect>1.1;hub.position.set(wide?6.6:0,wide?0:4.2,wide?0:-4);hub.scale.setScalar(wide?1:.6)};
+const size=()=>{const w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();grp.position.x=w>820?4:0;grp.scale.setScalar(w>820?1:.8)};
 size();addEventListener('resize',size);
-let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);
 const ck=new T.Clock();
-(function loop(){requestAnimationFrame(loop);if(!vis||document.hidden)return;const t=ck.getElapsedTime();
-wire.rotation.set(-t*.1,t*.15,0);ring.rotation.z=t*.3;ring2.rotation.z=-t*.25;
-cards.forEach(m=>{const d=m.userData,a=d.a+t*.12;m.position.set(Math.cos(a)*d.R,d.y+Math.sin(t+d.a*3)*.25,Math.sin(a)*d.R*.55);m.lookAt(cam.position)});
-pts.rotation.y=t*.012;
-hub.rotation.y+=((mx*.8)-hub.rotation.y)*.04;hub.rotation.x+=((my*.5)-hub.rotation.x)*.04;
+(function loop(){requestAnimationFrame(loop);if(document.hidden)return;const t=ck.getElapsedTime();
+ico.rotation.set(t*.12,t*.18,0);oct.rotation.set(-t*.08,t*.1,0);r1.rotation.z=t*.25;r2.rotation.z=-t*.2;r3.rotation.z=t*.3;
+pts.rotation.y=t*.012;grp.rotation.y+=((mx*.7)-grp.rotation.y)*.04;grp.rotation.x+=((my*.5)-grp.rotation.x)*.04;
 r.render(sc,cam)})();
 c.classList.add('on');
 }}

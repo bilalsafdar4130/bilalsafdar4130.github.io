@@ -225,16 +225,14 @@ APPS = [
 
 DESC = {'stickbot-brawl': 'Fight robots in 2.5D arenas. Play alone, on the same Wi-Fi, or online.', 'vertex-racer': 'Race down coast roads using only gas and brake. Play the AI or a friend online.', 'unjam-lot': 'Slide the cars out of the way to clear the parking lot.', 'block-buster-match': 'Place blocks on the board to fill and clear rows.', 'flag-triple-match': 'Pick tiles to match three of the same flag.', 'cut-and-drop': 'Cut the rope so the ball drops where it needs to go.', 'gate-and-go': 'Build an airport and draw a taxi route for each plane.', 'studio-tycoon': 'Run a software company: take jobs, ship them, and grow.', 'cozy-rooms': 'Place furniture to decorate a room for each client.', 'tiny-canvas': 'Fill in pixel pictures, solve weave puzzles, or draw freely.', 'last-outpost': 'Defend your base with turrets and traps, or take islands in a tower war.', 'place-it-right': 'Drag each coloured piece onto its outline.', 'pitch-alchemy': 'Grow one player through a 5-a-side football league.', 'midnight-mile': 'Drive a route. Your last drive replays as a car while you drive the next.', 'animal-chaos': 'Lead zoo animals past the keepers and free the others.', 'sniper-mission': 'Pick out targets from a rooftop and protect the hostages.', 'ink-line': 'Draw a line to guide the ball into the cup.', 'rain-haven': 'Mix rain and nature sounds to relax or sleep.', 'slice-empire': 'Carry pizzas to the counter, buy upgrades, and open branches.', 'blaze-assembly': 'Plant sparklers along an outline, then light them to see the picture.', 'netops-lab': 'Fix office network problems with real commands.', 'glow-huddle': 'Tap the monsters that creep into your lantern light.', 'handset-hustle': 'Design phones, upgrade your factory, and out-sell rivals.', 'borrowed-footstep': 'Your past moves replay as an echo. Use it to press plates and open doors.', 'dont-touch-my-shadow': 'Move the lamps so your shadow lands in the frame.', 'butter-side-up': 'Launch toast from a toaster and land it on the plate.', 'cart-corral': 'Push shopping carts into the right parking bays.', 'duck-traffic-controller': 'Turn taps to steer each duck to its gate.', 'one-trip-only': 'Fit all the objects into a small lift in one trip.', 'dont-let-him-escape': 'Place blocks, planks and springs in a jar to keep the creature in.', 'dont-wake-the-soup': 'Lower each ingredient into the soup without waking it.', 'last-ice-cube': 'Cross each kitchen before the ice cube melts.', 'one-room-one-lie': 'Find the one impossible detail in each room.', 'pigeon-knows': 'Watch the room, then work out what the pigeon took.', 'return-my-face': 'Build the right face for each situation.', 'tiny-ghost-job': 'Carry documents to the desk without being seen.', 'unpaid-ant': 'Push and carry crumbs through a giant house.', 'wrong-vending-machine': "Combine two objects to make the customer's order."}
 
-def card(g):
+import json
+from html import unescape as u
+items = [dict(n="SparkLogic", g="Puzzle", d="Trace the circuit to light every bulb.", i="spark-logic.webp", f="puzzle", live=1)]
+for g in GAMES:
     slug, ic, name, genre, filt, tag, line, prof, pol = g
-    return f'''<li class="game" id="{slug}" data-f="{filt}"><img class="icon" src="assets/games/{ic}" alt="" width="160" height="160" loading="lazy" decoding="async"><div><p class="genre">{genre}</p><h3>{name}</h3><p class="tag">{DESC.get(slug, tag)}</p></div></li>'''
-
-n_dev = len(GAMES)
-cards = "\n".join(card(g) for g in GAMES)
-apps = "\n".join(f'<article class="app"><p class="genre">{c}</p><h3>{n}</h3><p>{d}</p></article>' for n, c, d, _ in APPS)
-slugs = ",".join(f"'{g[1].rsplit('.',1)[0]}'" for g in GAMES[:14])
-
+    items.append(dict(n=u(name), g=u(genre), d=u(DESC.get(slug, tag)), i=ic, f=filt))
+apps = [dict(n=n, g=c, d=u(d)) for n, c, d, _ in APPS]
 T = open(__file__.replace("build_index.py", "template.html")).read()
-html = (T.replace("__NDEV__", str(n_dev)).replace("__CARDS__", cards).replace("__APPS__", apps)
-         .replace("__POL__", POL).replace("__SLUGS__", slugs))
+html = (T.replace("__DATA__", json.dumps(dict(items=items, apps=apps), ensure_ascii=True).replace("</", "<\\/"))
+         .replace("__NDEV__", str(len(GAMES))).replace("__POL__", POL))
 open(OUT, "w").write(html)
