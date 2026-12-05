@@ -230,7 +230,6 @@ TECH = [
     ("Arcade server", "One small server for all our online games: optional accounts, friends, invites, matchmaking and a relay for game data and voice. It never stores matches or voice."),
     ("Own look per game", "Every game has its own art direction: one medium (paper-cut, risograph, linocut, woodblock, watercolour and more), one five-colour palette and one shape language, shown on each card. No shared house style."),
     ("Proven levels", "Puzzle levels are checked by solvers and automated play-throughs before release, so every level can be won."),
-    ("Automated releases", "Each game builds a signed Android App Bundle in CI and can upload straight to Google Play testing tracks."),
 ]
 
 def icon(src):
@@ -347,15 +346,38 @@ html = f'''<!doctype html>
     }}
     :root[data-theme="dark"] header.top img.logo-dark {{ display: block; }}
     :root[data-theme="dark"] header.top img.logo-light {{ display: none; }}
-    .hero {{ padding: 56px 0 24px; }}
-    .hero h1 {{ font-size: clamp(1.9rem, 4.5vw, 2.8rem); line-height: 1.15; margin: 0 0 .6rem; letter-spacing: -.01em; }}
+    .hero {{ position: relative; padding: 72px 0 28px; isolation: isolate; }}
+    #stage {{ position: absolute; left: 50%; top: 0; width: 100vw; height: 100%; transform: translateX(-50%); z-index: -1; display: block; opacity: 0; transition: opacity 1.2s; pointer-events: none; }}
+    #stage.on {{ opacity: 1; }}
+    .hero::before {{ content: ""; position: absolute; left: 50%; top: 0; width: 100vw; height: 100%; transform: translateX(-50%); z-index: -2;
+      background: radial-gradient(60rem 28rem at 15% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+                  radial-gradient(50rem 26rem at 90% 10%, color-mix(in srgb, #8a5cff 18%, transparent), transparent 70%); }}
+    .hero-in {{ max-width: 40rem; }}
+    .eyebrow {{ font-size: .8rem !important; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent) !important; margin: 0 0 14px !important; }}
+    .hero h1 {{ font-size: clamp(2.2rem, 6vw, 3.9rem); line-height: 1.05; margin: 0 0 1rem; letter-spacing: -.025em; }}
+    .grad {{ background: linear-gradient(90deg, var(--accent), #8a5cff 60%, #ff6b9d); -webkit-background-clip: text; background-clip: text; color: transparent; }}
     .hero p {{ color: var(--dim); font-size: 1.1rem; max-width: 44rem; margin: 0; }}
+    .hero-cta {{ display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0 !important; }}
+    .cta {{ transition: transform .2s, box-shadow .2s; }}
+    .cta:hover {{ transform: translateY(-2px); box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 40%, transparent); }}
+    .cta.ghost {{ background: transparent; color: var(--fg); border: 1px solid var(--rule); backdrop-filter: blur(6px); }}
+    .cta.ghost:hover {{ border-color: var(--accent); box-shadow: none; }}
+    .hero .stats {{ margin-top: 40px; }}
+    .stats li, .panel, .game, .featured {{ transition: transform .25s, border-color .25s, box-shadow .25s; }}
+    .stats li {{ backdrop-filter: blur(8px); background: color-mix(in srgb, var(--card) 80%, transparent); }}
+    .game:hover, .panel:hover {{ transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 14px 34px color-mix(in srgb, var(--accent) 22%, transparent); }}
+    .game .icon {{ box-shadow: 0 6px 18px rgba(0,0,0,.25); transition: transform .3s; }}
+    .game:hover .icon {{ transform: scale(1.06) rotate(-2deg); }}
+    h2 {{ font-size: clamp(1.6rem, 3vw, 2rem); margin: 72px 0 6px; letter-spacing: -.015em; }}
+    h2::after {{ content: ""; display: block; width: 44px; height: 4px; border-radius: 4px; margin-top: 10px; background: linear-gradient(90deg, var(--accent), #8a5cff); }}
+    .featured {{ background: linear-gradient(135deg, var(--card), color-mix(in srgb, var(--accent) 10%, var(--card))); }}
+    .featured .icon {{ box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 45%, transparent); }}
+    @media (prefers-reduced-motion: reduce) {{ .game, .panel, .cta, .game .icon {{ transition: none; }} .game:hover, .panel:hover, .cta:hover {{ transform: none; }} }}
     .stats {{ list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 12px;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }}
     .stats li {{ background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 14px 16px; }}
     .stats b {{ display: block; font-size: 1.8rem; line-height: 1.1; color: var(--accent); }}
     .stats span {{ color: var(--dim); font-size: .9rem; }}
-    h2 {{ font-size: 1.5rem; margin: 56px 0 6px; }}
     h3 {{ line-height: 1.25; }}
     .sub {{ color: var(--dim); margin: 0 0 20px; max-width: 48rem; }}
     .featured {{ display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center;
@@ -440,8 +462,13 @@ html = f'''<!doctype html>
 
     <main>
     <section class="hero" aria-labelledby="hero-h">
-      <h1 id="hero-h">Calm, fair games for Android.</h1>
+      <canvas id="stage" aria-hidden="true"></canvas>
+      <div class="hero-in">
+      <p class="eyebrow">Enigvra Studio &middot; Independent Android games</p>
+      <h1 id="hero-h">Calm, fair games for <span class="grad">Android.</span></h1>
       <p>Enigvra Studio is an independent game studio. No energy bars, no wait timers, no loot boxes, and nothing you need to play locked behind a purchase. Most of our games show no ads and collect no data at all: your progress stays on your phone.</p>
+      <p class="hero-cta"><a class="cta" href="https://play.google.com/store/apps/details?id=com.bilalsafdar.sparklogic">Play SparkLogic</a><a class="cta ghost" href="#games">Browse {n_dev} games</a><a class="cta ghost" href="#contact">Publishers: get in touch</a></p>
+      </div>
       <ul class="stats">
         <li><b>1</b><span>game on Google Play</span></li>
         <li><b>{n_dev}</b><span>games in development</span></li>
@@ -576,6 +603,50 @@ html = f'''<!doctype html>
       <p>&copy; 2026 Bilal Safdar, trading as Enigvra Studio. All rights reserved. The game and app names on this page, their icons, and the Enigvra Studio name and logo are trademarks and works of Bilal Safdar. Google Play and the Google Play logo are trademarks of Google LLC. Games marked &ldquo;In development&rdquo; are not yet released; features and content may change before release.</p>
     </footer>
   </div>
+  <script type="module">
+    const c = document.getElementById('stage');
+    const ok = !matchMedia('(prefers-reduced-motion: reduce)').matches && (() => {{ try {{ return !!c.getContext('webgl2'); }} catch (e) {{ return false; }} }})();
+    if (ok) {{
+      const T = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js').catch(() => null);
+      if (T) {{
+        const r = new T.WebGLRenderer({{ canvas: c, alpha: true, antialias: true }});
+        r.setPixelRatio(Math.min(devicePixelRatio, 2));
+        const sc = new T.Scene(), cam = new T.PerspectiveCamera(50, 1, .1, 100); cam.position.z = 12;
+        const names = ['stickbot-brawl','vertex-racer','spark-logic','unjam-lot','cozy-rooms','gate-and-go','studio-tycoon','cut-and-drop','flag-triple-match','block-buster-match'];
+        const loader = new T.TextureLoader(), cards = [];
+        const geo = new T.PlaneGeometry(1.6, 1.6, 1, 1);
+        names.forEach((n, i) => {{
+          const tex = loader.load('assets/games/' + n + '.webp'); tex.colorSpace = T.SRGBColorSpace;
+          const m = new T.Mesh(geo, new T.MeshBasicMaterial({{ map: tex, transparent: true, opacity: .92, side: T.DoubleSide }}));
+          const a = i / names.length * Math.PI * 2;
+          m.userData = {{ a, rad: 6 + (i % 3) * 1.6, y: (Math.random() - .5) * 5, sp: .05 + Math.random() * .05, ph: Math.random() * 6 }};
+          sc.add(m); cards.push(m);
+        }});
+        const N = 600, pos = new Float32Array(N * 3);
+        for (let i = 0; i < N * 3; i++) pos[i] = (Math.random() - .5) * 40;
+        const pg = new T.BufferGeometry(); pg.setAttribute('position', new T.BufferAttribute(pos, 3));
+        const pts = new T.Points(pg, new T.PointsMaterial({{ size: .06, color: 0x8ad8ff, transparent: true, opacity: .7 }}));
+        sc.add(pts);
+        let mx = 0, my = 0;
+        addEventListener('pointermove', e => {{ mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }});
+        const size = () => {{ const w = innerWidth, h = c.parentElement.offsetHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }};
+        size(); addEventListener('resize', size);
+        let vis = true; new IntersectionObserver(e => vis = e[0].isIntersecting).observe(c.parentElement);
+        const clock = new T.Clock();
+        (function loop() {{
+          requestAnimationFrame(loop); if (!vis || document.hidden) return;
+          const t = clock.getElapsedTime(), wide = cam.aspect > 1.1;
+          cards.forEach(m => {{ const d = m.userData, a = d.a + t * d.sp;
+            m.position.set((wide ? 4.5 : 0) + Math.cos(a) * d.rad * (wide ? 1.1 : .5), d.y + Math.sin(t + d.ph) * .4, Math.sin(a) * d.rad * .6 - 3);
+            m.rotation.set(Math.sin(t * .5 + d.ph) * .3, Math.cos(a) * .5, Math.sin(t * .3 + d.ph) * .15);
+            m.material.opacity = wide ? .92 : .35; }});
+          pts.rotation.y = t * .01; cam.position.x += (mx * 2 - cam.position.x) * .04; cam.position.y += (-my * 1.5 - cam.position.y) * .04; cam.lookAt(0, 0, 0);
+          r.render(sc, cam);
+        }})();
+        c.classList.add('on');
+      }}
+    }}
+  </script>
   <script>
     (function () {{
       var buttons = document.querySelectorAll('.filters button');
